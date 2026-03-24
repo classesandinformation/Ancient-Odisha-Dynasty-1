@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Odisha Dynasties – Mind Map</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#f0e8d8;
+  --bg2:#e8ddc8;
+  --card:#ede4d0;
+  --border:#b8956a;
+  --border2:#d4b896;
+  --acc1:#7a2e0e;
+  --acc2:#c9852a;
+  --acc3:#4a6741;
+  --gold:#c9a84c;
+  --txt:#1e1208;
+  --txt2:#4a3520;
+  --txt3:#8a6a48;
+  --correct:#2a6035;
+  --wrong:#8b1a1a;
+  --shadow:rgba(80,40,10,0.18);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Crimson Text',Georgia,serif;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:60px;font-size:15px;}
+
+/* ── HEADER ── */
+.hdr{background:linear-gradient(160deg,#2a0e00,#5c2608,#3d1a06);padding:18px 14px 14px;text-align:center;position:relative;overflow:hidden;}
+.hdr::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 30px,rgba(201,168,76,.07) 30px,rgba(201,168,76,.07) 31px);pointer-events:none;}
+.hdr h1{font-family:'Cinzel',serif;font-size:20px;color:#f5e6c8;letter-spacing:2px;text-shadow:0 2px 6px rgba(0,0,0,.5);}
+.hdr .sub{font-size:11px;color:#c9a84c;letter-spacing:3px;margin-top:4px;text-transform:uppercase;}
+.hdr .range{font-size:12px;color:#e0c898;margin-top:6px;font-style:italic;}
+
+/* ── MNEMONIC ── */
+.mblock{margin:12px;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px var(--shadow);}
+.mblock-hdr{background:linear-gradient(135deg,#2a0e00,#5c2608);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
+.mblock-hdr span{font-family:'Cinzel',serif;font-size:12px;color:#c9a84c;letter-spacing:2px;}
+.mblock-hdr .toggle{color:#c9a84c;font-size:16px;transition:transform .3s;}
+.mblock-hdr .toggle.open{transform:rotate(180deg);}
+.mblock-body{background:#1e0800;padding:14px;display:none;}
+.mblock-body.show{display:block;}
+.mnemonic-sent{font-size:16px;color:#f5e6c8;font-style:italic;line-height:1.7;text-align:center;border:1px solid #c9a84c44;border-radius:8px;padding:12px;margin-bottom:12px;}
+.mnemonic-sent strong{color:#c9a84c;}
+.mchips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;}
+.mchip{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;font-style:italic;border:1.5px solid;cursor:pointer;transition:all .2s;font-family:'Cinzel',serif;}
+.mchip:hover{transform:scale(1.08);}
+
+/* ── SECTION LABEL ── */
+.sec-lbl{font-family:'Cinzel',serif;font-size:11px;color:var(--txt3);letter-spacing:3px;text-transform:uppercase;padding:14px 14px 6px;border-bottom:1px solid var(--border2);margin:0 12px 8px;}
+
+/* ── DYNASTY GRID ── */
+.dgrid{display:flex;flex-direction:column;gap:5px;padding:0 12px;}
+.dbtn{padding:10px 12px;border-radius:8px;border:1.5px solid var(--border2);background:var(--card);cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .2s;box-shadow:0 2px 6px var(--shadow);}
+.dbtn.active{transform:translateX(4px);box-shadow:4px 2px 12px var(--shadow);}
+.dbtn .num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:11px;font-weight:700;flex-shrink:0;border:1.5px solid;}
+.dbtn .dinfo{flex:1;min-width:0;}
+.dbtn .dname{font-family:'Cinzel',serif;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dbtn .dperiod{font-size:11px;color:var(--txt3);margin-top:1px;}
+.dbtn .dmword{font-size:11px;font-style:italic;margin-top:2px;font-weight:600;}
+.dbtn .dage{font-size:10px;padding:2px 7px;border-radius:10px;background:rgba(0,0,0,.08);align-self:flex-start;white-space:nowrap;font-weight:600;}
+
+/* ── DETAIL PANEL ── */
+.dpanel{margin:12px;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px var(--shadow);display:none;}
+.dpanel.show{display:block;animation:slideIn .3s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+.dp-hdr{padding:16px 14px;color:#fff;position:relative;}
+.dp-hdr .dp-emoji{font-size:22px;}
+.dp-hdr .dp-name{font-family:'Cinzel',serif;font-size:17px;font-weight:700;margin:4px 0 2px;}
+.dp-hdr .dp-period{font-size:12px;opacity:.85;font-style:italic;}
+.dp-hdr .dp-mword{position:absolute;top:14px;right:14px;font-size:12px;font-style:italic;background:rgba(255,255,255,.18);padding:3px 10px;border-radius:12px;font-weight:600;}
+.dp-tabs{display:flex;background:var(--bg2);}
+.dp-tab{flex:1;padding:9px 4px;font-family:'Cinzel',serif;font-size:11px;text-align:center;border:none;background:none;cursor:pointer;color:var(--txt3);border-bottom:2px solid transparent;transition:all .2s;letter-spacing:.5px;}
+.dp-tab.active{color:var(--acc1);border-bottom-color:var(--acc1);background:var(--card);}
+.dp-body{background:var(--card);padding:14px;}
+.tc{display:none;animation:fadeIn .2s;}
+.tc.active{display:block;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* Rulers Row */
+.rulers{display:flex;gap:8px;margin-bottom:12px;}
+.rcard{flex:1;background:var(--bg);border-radius:8px;padding:8px;text-align:center;border:1px solid var(--border2);}
+.rcard .rl{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--txt3);margin-bottom:3px;font-family:'Cinzel',serif;}
+.rcard .rn{font-size:12px;font-weight:600;line-height:1.3;}
+
+/* Key Notes */
+.knote{padding:9px 11px;margin-bottom:7px;border-radius:8px;border-left:3px solid;background:var(--bg);font-size:13px;line-height:1.5;}
+.knote .kl{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:3px;font-weight:700;font-family:'Cinzel',serif;}
+
+/* Detail text */
+.dtxt{font-size:13px;line-height:1.7;}
+.dtxt h4{font-family:'Cinzel',serif;font-size:12px;color:var(--acc1);margin:12px 0 6px;padding-bottom:3px;border-bottom:1px solid var(--border2);text-transform:uppercase;letter-spacing:1px;}
+.dtxt p{margin-bottom:9px;}
+.dtxt ul{padding-left:18px;margin-bottom:9px;}
+.dtxt li{margin-bottom:5px;font-size:12px;}
+.dtxt .highlight{background:#f5e6c8;border-radius:3px;padding:1px 4px;font-weight:600;}
+.dtxt .imp{color:var(--acc1);font-weight:600;}
+
+/* ── MCQ ── */
+.mcq-wrap{margin:14px 12px;}
+.mcq-top{background:linear-gradient(135deg,#2a0e00,#5c2608);padding:14px;border-radius:12px 12px 0 0;}
+.mcq-top h3{font-family:'Cinzel',serif;font-size:15px;color:#f5e6c8;letter-spacing:1px;}
+.mcq-top .mcq-meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+.score-badge{font-size:12px;background:rgba(201,168,76,.25);color:#f5e6c8;padding:4px 12px;border-radius:12px;border:1px solid #c9a84c66;}
+.mcq-card{background:var(--card);border:1.5px solid var(--border);border-top:none;padding:14px;border-radius:0 0 12px 12px;}
+.prog-row{display:flex;justify-content:space-between;font-size:11px;color:var(--txt3);margin-bottom:5px;font-family:'Cinzel',serif;}
+.prog-bar{height:5px;background:var(--bg2);border-radius:3px;margin-bottom:14px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:3px;transition:width .4s;}
+.q-tag{display:inline-block;font-family:'Cinzel',serif;font-size:10px;padding:3px 10px;border-radius:12px;margin-bottom:9px;font-weight:600;letter-spacing:.5px;}
+.q-text{font-size:14px;font-weight:600;line-height:1.55;margin-bottom:14px;color:var(--txt);}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+.opt{padding:11px 13px;border-radius:8px;border:1.5px solid var(--border2);background:var(--bg);cursor:pointer;text-align:left;font-size:13px;font-family:'Crimson Text',serif;line-height:1.4;display:flex;gap:10px;align-items:flex-start;transition:all .15s;-webkit-tap-highlight-color:transparent;}
+.opt:active{transform:scale(.98);}
+.opt .ol{font-family:'Cinzel',serif;font-size:11px;font-weight:700;min-width:18px;color:var(--txt3);margin-top:1px;}
+.opt.sel{border-color:var(--acc2);background:#fdf3e0;}
+.opt.correct{background:#d4edda;border-color:var(--correct);color:#1a3d21;}
+.opt.wrong{background:#fde8e8;border-color:var(--wrong);color:#5c0e0e;}
+.opt.show-correct{background:#d4edda;border-color:var(--correct);}
+.opt.disabled{cursor:default;pointer-events:none;}
+.opt.correct .ol,.opt.show-correct .ol{color:var(--correct);}
+.opt.wrong .ol{color:var(--wrong);}
+.exp-box{padding:10px 12px;border-radius:8px;border-left:3px solid;font-size:12px;line-height:1.55;margin-bottom:12px;display:none;}
+.exp-box.show{display:block;animation:fadeIn .2s;}
+.exp-correct{background:#e8f5ea;border-color:var(--correct);color:#1a3d21;}
+.exp-wrong{background:#fde8e8;border-color:var(--wrong);color:#5c0e0e;}
+.mcq-nav{display:flex;gap:8px;align-items:center;}
+.nav-btn{padding:10px 0;border-radius:8px;border:1.5px solid var(--border);font-family:'Cinzel',serif;font-size:12px;cursor:pointer;flex:1;text-align:center;letter-spacing:.5px;transition:all .2s;}
+.nav-prev{background:var(--bg2);color:var(--txt2);}
+.nav-next{background:var(--acc1);color:#fff;border-color:var(--acc1);}
+.nav-btn:disabled{opacity:.4;cursor:default;}
+.q-num{font-family:'Cinzel',serif;font-size:11px;color:var(--txt3);min-width:60px;text-align:center;}
+.result-scr{text-align:center;padding:24px 14px;display:none;}
+.result-scr.show{display:block;}
+.result-emoji{font-size:52px;margin-bottom:12px;}
+.result-sc{font-family:'Cinzel',serif;font-size:30px;font-weight:700;color:var(--acc1);}
+.result-msg{font-size:14px;color:var(--txt2);margin:8px 0 18px;}
+.restart-btn{padding:12px 28px;border-radius:8px;background:var(--acc1);color:#fff;border:none;font-family:'Cinzel',serif;font-size:13px;cursor:pointer;letter-spacing:1px;}
+.filter-row{display:flex;flex-wrap:wrap;gap:4px;padding:10px 14px;background:var(--bg2);border:1.5px solid var(--border);border-top:none;border-bottom:none;}
+.fb{padding:4px 10px;border-radius:12px;border:1px solid var(--border2);background:var(--card);font-size:11px;cursor:pointer;font-family:'Cinzel',serif;letter-spacing:.3px;transition:all .2s;}
+.fb.active{background:var(--acc1);color:#fff;border-color:var(--acc1);}
+
+/* ── SCROLL TOP ── */
+.scroll-top{position:fixed;bottom:16px;right:16px;width:38px;height:38px;border-radius:50%;background:var(--acc1);color:#fff;border:none;font-size:18px;cursor:pointer;box-shadow:0 4px 12px var(--shadow);display:none;z-index:99;align-items:center;justify-content:center;}
+.scroll-top.show{display:flex;}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:14px 12px;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <h1>🏛️ ODISHA DYNASTIES</h1>
+  <div class="sub">Mind Map · Key Notes · MCQ</div>
+  <div class="range">Nanda Dynasty (345 BCE) → Independence (1947 CE)</div>
+</div>
+
+<!-- MNEMONIC BLOCK -->
+<div class="mblock">
+  <div class="mblock-hdr" onclick="toggleMnemonic()">
+    <span>🧠 MNEMONIC – Tap to Reveal</span>
+    <span class="toggle" id="mtoggle">▼</span>
+  </div>
+  <div class="mblock-body" id="mbody">
+    <div class="mnemonic-sent">
+      "<strong>Nana</strong> <strong>Mama</strong> <strong>Mahaan</strong> the, <strong>Darr</strong> ke <strong>Shahi</strong> <strong>Bhoot</strong> <strong>Sote</strong> <strong>Gaye</strong>, <strong>Sunke</strong> <strong>Meri</strong> <strong>Maa</strong> <strong>Bolee</strong> — <strong>India!</strong>"
+    </div>
+    <div class="mchips" id="mchips"></div>
+  </div>
+</div>
+
+<!-- DYNASTY LIST -->
+<div class="sec-lbl">▸ Select a Dynasty</div>
+<div class="dgrid" id="dgrid"></div>
+
+<!-- DETAIL PANEL -->
+<div class="dpanel" id="dpanel">
+  <div class="dp-hdr" id="dp-hdr">
+    <div class="dp-emoji" id="dp-emoji"></div>
+    <div class="dp-name" id="dp-name"></div>
+    <div class="dp-period" id="dp-period"></div>
+    <div class="dp-mword" id="dp-mword"></div>
+  </div>
+  <div class="dp-tabs">
+    <button class="dp-tab active" onclick="switchTab(0)">⚡ Key Notes</button>
+    <button class="dp-tab" onclick="switchTab(1)">👑 Rulers</button>
+    <button class="dp-tab" onclick="switchTab(2)">📖 Details</button>
+  </div>
+  <div class="dp-body">
+    <div class="tc active" id="tc0"></div>
+    <div class="tc" id="tc1"></div>
+    <div class="tc" id="tc2"></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- MCQ SECTION -->
+<div class="mcq-wrap">
+  <div class="mcq-top">
+    <h3>📝 Practice MCQs</h3>
+    <div class="mcq-meta">
+      <span class="score-badge" id="score-badge">Score: 0 / 0</span>
+      <span class="score-badge" id="total-badge">80 Questions</span>
+    </div>
+  </div>
+  <div class="filter-row" id="filter-row"></div>
+  <div class="mcq-card">
+    <div id="mcq-main">
+      <div class="prog-row">
+        <span id="prog-txt">Question 1 of 80</span>
+        <span id="prog-pct">0%</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%;background:var(--acc1)"></div></div>
+      <div class="q-tag" id="q-tag"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="opts"></div>
+      <div class="exp-box" id="exp-box"></div>
+      <div class="mcq-nav">
+        <button class="nav-btn nav-prev" id="btn-prev" onclick="navigate(-1)" disabled>◀ Prev</button>
+        <span class="q-num" id="q-num">1 / 80</span>
+        <button class="nav-btn nav-next" id="btn-next" onclick="navigate(1)">Next ▶</button>
+      </div>
+    </div>
+    <div class="result-scr" id="result-scr">
+      <div class="result-emoji" id="r-emoji"></div>
+      <div class="result-sc" id="r-score"></div>
+      <div class="result-msg" id="r-msg"></div>
+      <button class="restart-btn" onclick="restartQuiz()">🔄 Try Again</button>
+    </div>
+  </div>
+</div>
+
+<button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ══════════════════════════════════════════════
+//  DYNASTY DATA
+// ══════════════════════════════════════════════
+const DYNASTIES = [
+  {
+    id:1, emoji:"👑", name:"Nanda Dynasty", period:"345 – 321 BCE",
+    mword:"Nana", color:"#8b4513", light:"#f5e0c8",
+    age:"Ancient",
+    firstRuler:"Mahapadma Nanda", lastRuler:"Dhanananda", keyRuler:"Mahapadma Nanda",
+    capital:"Pataliputra (Magadha)",
+    keynotes:[
+      {label:"Capital",text:"Pataliputra (modern Patna, Bihar) — in the kingdom of Magadha",color:"#8b4513"},
+      {label:"Key Ruler",text:"Mahapadma Nanda — called 'Ekarat' (Sole Sovereign) and 'Sarvakshatrantaka' (Destroyer of all Kshatriyas)",color:"#a0522d"},
+      {label:"Kalinga Connection",text:"Mahapadma Nanda conquered Kalinga and took away the sacred Kalinga Jina (Jain idol) to Pataliputra — a great humiliation for Kalinga",color:"#8b4513"},
+      {label:"Coins Evidence",text:"Nanda Punch Marked Coins found at: ① Asurgarh, Kalahandi ② Sonepur (Suvarnapura) — proving economic presence in Odisha",color:"#a0522d"},
+      {label:"Chanakya Insult",text:"Last king Dhanananda publicly insulted Chanakya (Kautilya) in court. Chanakya untied his shikha and vowed revenge — this led to the birth of Maurya Empire!",color:"#8b4513"},
+      {label:"Downfall",text:"Chanakya trained young Chandragupta Maurya. Dhanananda was killed. Maurya Dynasty established at Pataliputra in 322 BCE. Kalinga then became INDEPENDENT again.",color:"#a0522d"},
+    ],
+    rulers:[
+      {label:"Founder",name:"Mahapadma Nanda"},
+      {label:"Last King",name:"Dhanananda"},
+      {label:"Key Advisor",name:"Chanakya (enemy!)"},
+    ],
+    details:`<h4>Background</h4>
+<p>Ancient Odisha was known as <span class="imp">KALINGA</span> — a powerful, independent, and prosperous land famous for its fertile land, sea trade, strong army, and war elephants.</p>
+<h4>Mahapadma Nanda's Conquest</h4>
+<p>Mahapadma Nanda was the most powerful Nanda ruler — the first known emperor to formally conquer Kalinga. He took away the <span class="highlight">Kalinga Jina statue</span> (sacred Jain idol) from Kalinga to Pataliputra as a war trophy.</p>
+<h4>Archaeological Evidence in Odisha</h4>
+<ul>
+<li>Punch Marked Coins found at <span class="imp">Asurgarh, Kalahandi district</span> — an ancient fortified site</li>
+<li>Also at <span class="imp">Sonepur (Suvarnapura)</span> — trade town at Mahanadi–Tel confluence</li>
+<li>Evidence at Sisupalgarh near Bhubaneswar</li>
+</ul>
+<h4>The Famous Chanakya Insult</h4>
+<p>Chanakya (also called Kautilya or Vishnugupta) — a brilliant Brahmin scholar from Takshashila — went to Pataliputra seeking patronage. Dhanananda publicly humiliated him and threw him out of court. Chanakya in fury untied his sacred shikha (thread) and vowed: <em>"I will not tie this back until the Nanda dynasty is destroyed."</em></p>
+<h4>Rise of Chandragupta</h4>
+<p>Chanakya found young Chandragupta Maurya — a natural-born leader — and trained him in military strategy, statecraft, and economics (writing the famous Arthashastra). They raised an army, defeated Dhanananda, and established the Maurya Dynasty at Pataliputra in <span class="imp">322 BCE</span>.</p>
+<h4>Odisha After Nanda Fall</h4>
+<p>When Chandragupta took Pataliputra, Kalinga became <span class="imp">INDEPENDENT again</span> — it was NOT automatically absorbed into the Maurya empire. Kalinga remained free and defiant.</p>`
+  },
+  {
+    id:2, emoji:"⚔️", name:"Maurya Dynasty", period:"322 – 185 BCE",
+    mword:"Mama", color:"#8b1a1a", light:"#fde8e8",
+    age:"Ancient",
+    firstRuler:"Chandragupta Maurya", lastRuler:"Brihadratha", keyRuler:"Ashoka",
+    capital:"Pataliputra",
+    keynotes:[
+      {label:"Chandragupta",text:"Founded Maurya Empire 322 BCE at Pataliputra. Defeated Seleucus Nicator (Greek). Did NOT conquer Kalinga — it stayed independent.",color:"#8b1a1a"},
+      {label:"Bindusar",text:"Son of Chandragupta. Expanded empire southward. Also did NOT come to Kalinga. Kalinga remained free under both Chandragupta and Bindusar.",color:"#a01a1a"},
+      {label:"Kalinga War 261 BCE",text:"Ashoka (Bindusar's son) finally attacked Kalinga. Location: Dhauli Hills near Bhubaneswar. RESULT: 1,00,000 killed, 1,50,000 captured, many more died of wounds and famine.",color:"#8b1a1a"},
+      {label:"Ashoka's Transformation",text:"Seeing the destruction, Ashoka wept: 'What have I done? If this is victory, what is defeat?' He converted to Buddhism under monk Upagupta. From 'Chandashoka' (cruel) to 'Dharmashoka' (righteous).",color:"#a01a1a"},
+      {label:"Dhauli Inscription",text:"Dhauli Rock Edict near Bhubaneswar + Jaugada Rock Edict (Ganjam) — called 'Separate Kalinga Edicts' — found nowhere else. Elephant sculpture carved at base. Special apologetic message to Kalinga people.",color:"#8b1a1a"},
+      {label:"Dhamma Policy",text:"Ahimsa (non-violence) · Respect all religions · Hospital for humans AND animals (world's first!) · Trees and wells on roads · Spread Buddhism to Sri Lanka, Southeast Asia, Central Asia.",color:"#a01a1a"},
+    ],
+    rulers:[
+      {label:"Founder",name:"Chandragupta Maurya"},
+      {label:"Key Emperor",name:"Ashoka the Great"},
+      {label:"Kalinga Governor",name:"(Ashoka personally led war)"},
+    ],
+    details:`<h4>Chandragupta Maurya (322–297 BCE)</h4>
+<p>Established the first pan-India empire. Defeated Seleucus Nicator (Alexander's general) who tried to invade India. But <span class="imp">Kalinga remained independent</span> — powerful enough to resist even Chandragupta.</p>
+<h4>Bindusar (297–272 BCE)</h4>
+<p>Known as "Amitraghata" (slayer of enemies). Expanded empire southward. Like his father, <span class="imp">did NOT come to Kalinga</span> — it remained free.</p>
+<h4>Ashoka's Succession War</h4>
+<p>After Bindusar died, a brutal succession war erupted. Ashoka allegedly killed 99 brothers to secure the throne. His early reign earned him the title <span class="imp">Chandashoka</span> (Ashoka the Cruel).</p>
+<h4>Kalinga War — 261 BCE</h4>
+<p>Ashoka decided to crush the last major independent kingdom. The war was fought near the <span class="imp">Daya River</span> and <span class="highlight">Dhauli Hills</span> near modern Bhubaneswar. Rock Edict XIII records: 1,00,000 soldiers died, 1,50,000 captured, many more from wounds and famine.</p>
+<h4>Ashoka's Transformation</h4>
+<p>Ashoka was overcome with grief. He wrote: <em>"What have I done? If this is victory, what is defeat?"</em> He embraced Buddhism under monk Upagupta, renounced war, and changed his title to <span class="imp">Dharmashoka</span>.</p>
+<h4>Sites in Odisha</h4>
+<ul>
+<li><span class="imp">Dhauli Rock Edict</span> — near Bhubaneswar; unique Elephant sculpture carved at base</li>
+<li><span class="imp">Jaugada Rock Edict</span> — Ganjam district; both have the special "Kalinga Edicts"</li>
+<li>Modern Shanti Stupa (Peace Pagoda) built by Japanese Buddhists in 1972 at Dhauli</li>
+</ul>
+<h4>After Ashoka</h4>
+<p>Ashoka died ~232 BCE. The Maurya empire rapidly declined. Well before the last Maurya was killed (~185 BCE), <span class="imp">Kalinga had already broken free</span> and the Mahameghavahana dynasty was rising.</p>`
+  },
+  {
+    id:3, emoji:"🦁", name:"Mahameghavahana", period:"2nd – 1st Century BCE",
+    mword:"Mahaan", color:"#4a6741", light:"#e0eddb",
+    age:"Ancient",
+    firstRuler:"Mahameghavahana (founder)", lastRuler:"(Unknown successor)", keyRuler:"Kharavela",
+    capital:"Kalinganagara",
+    keynotes:[
+      {label:"Also Called",text:"Chedi Dynasty of Kalinga. 'Mahameghavahana' = One who rides the great cloud. Known almost entirely through the genius of one king — KHARAVELA.",color:"#4a6741"},
+      {label:"Hathigumpha Inscription",text:"17-line inscription at Udayagiri Hill, Bhubaneswar. 'Hathigumpha' = Elephant Cave (Hati+Gumpha). Written in Brahmi script, Prakrit language. Kharavela's autobiography in stone!",color:"#2d5a35"},
+      {label:"Kharavela's Campaigns",text:"Year 8: Scared away Greek (Yavana) king Demetrius! Made Magadha king bow at his feet. Year 12: Defeated Pandyas (Tamil kings). Year 13: RECOVERED the Kalinga Jina statue from Magadha! (Taken by Nanda centuries ago).",color:"#4a6741"},
+      {label:"Jain Caves",text:"33 rock-cut caves at Udayagiri & Khandagiri hills. Built for Jain monks' monsoon residences. Most famous: Rani Gumpha (Queen's Cave) with elaborate court and battle scenes.",color:"#2d5a35"},
+      {label:"Maritime Power",text:"Kalinga traders sailed to Sri Lanka, Bali, Java, Sumatra, Cambodia, Burma. Festival Boita Bandana (Kartik Purnima) — people float boats — commemorates this seafaring legacy! Bali Yatra in Cuttack = world's largest open-air fair.",color:"#4a6741"},
+      {label:"Kharavela's Education",text:"Trained in: Lipi (writing), Rupa (art), Gana (arithmetic), Vidhi (law), Varta (economics), Samkhya (philosophy). Became Yuvaraja at 16, King at 24.",color:"#2d5a35"},
+    ],
+    rulers:[
+      {label:"Greatest King",name:"Kharavela"},
+      {label:"Title",name:"Kalinga Chakravarti"},
+      {label:"Evidence",name:"Hathigumpha Inscription"},
+    ],
+    details:`<h4>Hathigumpha — Key Facts</h4>
+<ul>
+<li>Located at <span class="imp">Udayagiri Hill, Bhubaneswar</span></li>
+<li><span class="imp">17-line inscription</span> in Brahmi script, Prakrit language</li>
+<li>One of longest and most important inscriptions of ancient India</li>
+<li>Kharavela's autobiography — mentions events year by year</li>
+<li>Mentions the Nanda king taking the Kalinga Jina statue</li>
+</ul>
+<h4>Kharavela's Military Campaigns (Year by Year)</h4>
+<ul>
+<li><span class="highlight">Year 1</span> — Rebuilt capital damaged by cyclone. Organized festivals.</li>
+<li><span class="highlight">Year 2</span> — Sent army against Satavahana king (Andhra)</li>
+<li><span class="highlight">Year 5</span> — Extended an ancient Nanda-era canal to bring water to capital</li>
+<li><span class="highlight">Year 8</span> — Greatest campaign: attacked Magadha. Greek king Demetrius FLED seeing Kharavela's army! Made Magadha king bow at his feet!</li>
+<li><span class="highlight">Year 12</span> — Defeated Pandya confederation (Tamil region). Received tribute from Tamil kings!</li>
+<li><span class="highlight">Year 13</span> — Recovered the sacred <span class="imp">Kalinga Jina statue</span> from Magadha — his proudest achievement</li>
+</ul>
+<h4>Udayagiri & Khandagiri Caves</h4>
+<p>Total <span class="imp">33 caves</span> in both hills. Built/renovated for Jain monks. Most famous: <span class="highlight">Rani Gumpha</span> (Queen's Cave) with rich sculptures showing court scenes, battles, and women. Hathigumpha cave has the historic inscription.</p>
+<h4>Maritime Legacy</h4>
+<p>Odisha was a maritime superpower. Traders sailed to Southeast Asia. The festival <span class="imp">Boita Bandana</span> (Kartik Purnima) — when Odishans float small leaf boats — directly commemorates this seafaring tradition. The annual <span class="imp">Bali Yatra</span> fair at Cuttack (world's largest open-air fair) celebrates the trade with Bali.</p>
+<h4>Decline</h4>
+<p>After Kharavela, no strong successor emerged. Kalinga fragmented again into small kingdoms — entering the "Fragmented Period."</p>`
+  },
+  {
+    id:4, emoji:"🌑", name:"Fragmented Period", period:"1st – 6th Century CE",
+    mword:"Darr", color:"#4a4a6a", light:"#e0e0f0",
+    age:"Early Medieval",
+    firstRuler:"Various small rulers", lastRuler:"Various", keyRuler:"Samudragupta (external)",
+    capital:"Various (no unified capital)",
+    keynotes:[
+      {label:"Why Fragmented?",text:"After Kharavela's dynasty, NO single powerful ruler united Kalinga for ~500 years. Multiple small dynasties ruled different regions simultaneously.",color:"#4a4a6a"},
+      {label:"Matharas",text:"Ruled South Kalinga (Ganjam-Srikakulam region). Capital at Pishtapura. Kings with names ending in '-varman'. Strong Shaivites. Known from copper plate grants.",color:"#3a3a5a"},
+      {label:"Nala Dynasty",text:"Ruled interior Odisha — modern Bastar, Koraput, Kalahandi region. King Bhavadatta Varman notable. Known from copper plates at Rithapur.",color:"#4a4a6a"},
+      {label:"Gupta Influence",text:"Samudragupta's Allahabad Pillar Inscription mentions victories over eastern kings. Policy: capture-release-accept as feudatory. Odisha was NEVER directly a Gupta province — just tribute-paying.",color:"#3a3a5a"},
+      {label:"Religion Shift",text:"Buddhism and Jainism declined. Shaivism (Shiva worship) became dominant. Vaishnavism also spread. This is why later dynasties built Hindu temples.",color:"#4a4a6a"},
+      {label:"Cultural Growth",text:"Sea trade CONTINUED despite political fragmentation. Proto-Odia language developing. Sanskrit spread. First small brick temples appeared — seeds of future Kalinga architecture!",color:"#3a3a5a"},
+    ],
+    rulers:[
+      {label:"S. Kalinga",name:"Matharas"},
+      {label:"Interior",name:"Nala Dynasty"},
+      {label:"External",name:"Gupta Influence"},
+    ],
+    details:`<h4>Major Dynasties in This Period</h4>
+<h4>A) Matharas (4th–5th Century CE)</h4>
+<ul>
+<li>Ruled South Kalinga — modern Ganjam, Srikakulam, Vizianagaram</li>
+<li>Capital: <span class="imp">Pishtapura</span> (modern Pithapuram, AP border)</li>
+<li>Kings: Anantavarman, Umavarman, Prabhanjanavarman (all "-varman" suffix)</li>
+<li>Strong Shaivites. Known from copper plate grants.</li>
+</ul>
+<h4>B) Nala Dynasty (4th–5th Century CE)</h4>
+<ul>
+<li>Ruled interior Odisha — Bastar, Koraput, Kalahandi</li>
+<li>King <span class="imp">Bhavadatta Varman</span> best known</li>
+<li>Evidence from copper plates found at Rithapur</li>
+</ul>
+<h4>C) Gupta Influence</h4>
+<p>Samudragupta (~350 CE) defeated some Kalinga kings but followed a policy of <span class="highlight">capture → release → accept as feudatory</span>. Odisha paid tribute but was NEVER directly a Gupta province.</p>
+<h4>Cultural Changes</h4>
+<ul>
+<li>Buddhism/Jainism declining; Shaivism and Vaishnavism rising</li>
+<li>Sanskrit spread; proto-Odia developing at grass roots</li>
+<li>Sea trade continued — Odishan ports still active</li>
+<li>First small <span class="imp">brick temples</span> began appearing — embryonic Kalinga architecture</li>
+</ul>`
+  },
+  {
+    id:5, emoji:"🏔️", name:"Shailodbhava Dynasty", period:"6th – 8th Century CE",
+    mword:"Shahi", color:"#5a7a8a", light:"#ddeef5",
+    age:"Early Medieval",
+    firstRuler:"Sainyabhita (founder)", lastRuler:"Manabhita", keyRuler:"Madhavaraja II",
+    capital:"Kongoda (coastal Odisha)",
+    keynotes:[
+      {label:"Name Meaning",text:"Shaila = Rock/Mountain, Udbhava = Born from. 'Born from the Rock' — a claim of divine/heroic origin. Also written as 'Shailodbhaba'.",color:"#5a7a8a"},
+      {label:"Territory",text:"Ruled Kongoda — the coastal belt of southern Odisha. Roughly modern Ganjam and Puri coastal districts. Capital possibly at Kankina.",color:"#4a6a7a"},
+      {label:"Greatest Ruler",text:"Madhavaraja II — issued many copper plate grants. RESISTED Emperor Harsha (606–647 CE) of Kanauj and maintained independence! Standing up to Harsha was extraordinary!",color:"#5a7a8a"},
+      {label:"Harsha Connection",text:"Emperor Harsha was arguably the most powerful North Indian ruler of his time. Chinese traveler Xuanzang (Hiuen Tsang) visited India during Harsha's time and mentions Kalinga maintaining independence.",color:"#4a6a7a"},
+      {label:"Religion",text:"Strong Shaivites — devotees of Shiva. Also patronized Brahmanical learning. Issued land grants to Brahmin scholars.",color:"#5a7a8a"},
+      {label:"Bridge Dynasty",text:"Shailodbhavas were a bridge between ancient fragmented period and the rich medieval period. Consolidated coastal Odisha and set cultural foundation for what came next.",color:"#4a6a7a"},
+    ],
+    rulers:[
+      {label:"Founder",name:"Sainyabhita"},
+      {label:"Peak Ruler",name:"Madhavaraja II"},
+      {label:"Last Ruler",name:"Manabhita"},
+    ],
+    details:`<h4>Name and Territory</h4>
+<p><span class="imp">Shailodbhava = "Born from the Rock"</span>. Ruled the <span class="highlight">Kongoda region</span> — coastal southern Odisha (modern Ganjam, coastal Puri districts). They called themselves the "Shailodbhava Kula."</p>
+<h4>Key Rulers</h4>
+<ul>
+<li><span class="imp">Sainyabhita</span> — founder, established the kingdom</li>
+<li><span class="imp">Madhyamaraja I</span> — expanded the kingdom</li>
+<li><span class="imp">Madhavaraja II</span> — most powerful; issued many copper plate grants; STOOD UP TO HARSHA</li>
+</ul>
+<h4>The Harsha Connection</h4>
+<p>Emperor Harsha of Kanauj (606–647 CE) was one of North India's greatest rulers. The fact that <span class="imp">Madhavaraja II maintained Kongoda's independence</span> against Harsha's pressure is a remarkable testament to Shailodbhava strength. Chinese traveler <span class="highlight">Xuanzang (Hiuen Tsang)</span> — who visited India during Harsha's time — mentions Kalinga in his travel records.</p>
+<h4>Evidence: Copper Plates</h4>
+<p>Most historical knowledge comes from Tamra Shasan (copper plate grants) — records of land donations to Brahmins and temples. Found in Ganjam and Puri districts. Written in Sanskrit in Brahmi/early Odia script.</p>
+<h4>Significance</h4>
+<p>Shailodbhavas consolidated coastal Odisha after centuries of fragmentation. Their temple-building and Brahmanical patronage set the cultural foundation for the magnificent Bhaumakara and Somavamshi periods ahead. They faded when the <span class="imp">Bhaumakara dynasty</span> rose in the 8th century.</p>`
+  },
+  {
+    id:6, emoji:"🪷", name:"Bhaumakara Dynasty", period:"736 – 945 CE",
+    mword:"Bhoot", color:"#7a3a8a", light:"#f0e0f5",
+    age:"Medieval",
+    firstRuler:"Sivakaradeva I", lastRuler:"(faded ~945 CE)", keyRuler:"6 Queens (unprecedented!)",
+    capital:"Near Jajpur (Guhesvarapataka)",
+    keynotes:[
+      {label:"Name Meaning",text:"Bhauma = Earth/Bhumi, Kara = Maker/Lord. 'Lords of the Earth.' Founded ~736 CE. Capital near modern Jajpur — sacred city of Odisha.",color:"#7a3a8a"},
+      {label:"Queens Ruled! 👸",text:"At least 6 queens ruled INDEPENDENTLY — not as regents but as sovereign rulers! Names: Tribhuvana Mahadevi I, II, III · Dharma Mahadevi · Prithvi Mahadevi · Vakula Mahadevi. Unprecedented in ancient Indian history!",color:"#6a2a7a"},
+      {label:"Diamond Triangle",text:"Three great Buddhist monasteries flourished: ① Ratnagiri (Jajpur) — most important, stunning stucco Buddha sculptures ② Udayagiri (Jajpur) — Tara and Avalokiteshvara sculptures ③ Lalitgiri — oldest, has actual bone relic caskets found in gold and silver!",color:"#7a3a8a"},
+      {label:"Tantric Buddhism",text:"Later Bhaumakaras patronized Vajrayana (Tantric) Buddhism — mixing Buddhist and Hindu tantric practices. Odisha became an important center of Vajrayana. Extraordinary tantric art produced.",color:"#6a2a7a"},
+      {label:"Ratnagiri School",text:"World-class Buddhist sculpture tradition. Graceful proportions, intricate ornamentation, compassionate Buddha faces. Many sculptures now in Odisha State Museum, Bhubaneswar.",color:"#7a3a8a"},
+      {label:"Religion Shift",text:"Early rulers: Buddhist. Later rulers shifted toward Shaivism and Vaishnavism — reflecting pan-India Buddhist decline. Somavamshi dynasty from west replaced them by 945 CE.",color:"#6a2a7a"},
+    ],
+    rulers:[
+      {label:"Founder",name:"Sivakaradeva I"},
+      {label:"Notable",name:"6 Independent Queens"},
+      {label:"Strong Male",name:"Subhakaradeva III"},
+    ],
+    details:`<h4>Name and Capital</h4>
+<p><span class="imp">Bhaumakara = "Lords of the Earth"</span>. Founded ~736 CE. Capital at <span class="highlight">Guhesvarapataka</span> — possibly near modern Jajpur. Territory covered North and Central Coastal Odisha — modern Cuttack, Puri, Jajpur, Bhadrak, Balasore districts.</p>
+<h4>The Extraordinary Queens</h4>
+<p>This is the most remarkable feature of Bhaumakaras. In a patriarchal era, at least <span class="imp">6 queens ruled independently</span>:</p>
+<ul>
+<li>Tribhuvana Mahadevi I, II, III — each ruled independently</li>
+<li>Dharma Mahadevi — issued coins and inscriptions in her own name</li>
+<li>Prithvi Mahadevi — independent ruler</li>
+<li>Vakula Mahadevi — independent ruler</li>
+</ul>
+<h4>The Diamond Triangle of Buddhism</h4>
+<ul>
+<li><span class="imp">Ratnagiri</span> (Jajpur district) — massive Mahavihara monastery; large brick stupa; stunning stucco Buddha sculptures; hundreds of Buddhist sculptures found</li>
+<li><span class="imp">Udayagiri</span> (Jajpur district — different from Jain Udayagiri near Bhubaneswar!) — beautiful sculptures of Buddha, Avalokiteshvara, Tara</li>
+<li><span class="imp">Lalitgiri</span> — oldest Buddhist site in Odisha; central stupa with relic caskets containing actual bone relics in gold and silver containers!</li>
+</ul>
+<h4>Decline</h4>
+<p>Internal succession conflicts between male rulers and queens weakened the dynasty. The rising <span class="imp">Somavamshi dynasty</span> from western Odisha gradually replaced them. By <span class="highlight">945 CE</span>, Bhaumakaras had faded.</p>`
+  },
+  {
+    id:7, emoji:"🌙", name:"Somavamshi Dynasty", period:"882 – 1110 CE",
+    mword:"Sote", color:"#c97a10", light:"#fef3e0",
+    age:"Medieval",
+    firstRuler:"Sivakaradeva / Janmejaya I", lastRuler:"Mahasivagupta Yayati II", keyRuler:"Yayati I",
+    capital:"Sonepur → Bhubaneswar",
+    keynotes:[
+      {label:"Name & Title",text:"Soma = Moon. 'Moon Dynasty.' Also called KESHARI (Lion) dynasty. Claimed descent from Chandra (Moon god). Capital shifted from Suvarnapura (Sonepur) to Bhubaneswar.",color:"#c97a10"},
+      {label:"Temple City",text:"Bhubaneswar (Ekamra Kshetra) became a MASSIVE temple city! At peak: 7000 temples! Today ~700 survive. All around the sacred Bindu Sagar lake. Tradition: all holy rivers flow into Bindu Sagar.",color:"#a06010"},
+      {label:"Major Temples",text:"• Mukteshvara Temple — 'Gem of Odishan Architecture' · unique ornamental torana gateway · Lingaraj Temple (started) — 55m tall, 150 subsidiary shrines · Rajarani Temple — no deity, famous erotic sculptures · Brahmesvara Temple (1058 CE, dated)",color:"#c97a10"},
+      {label:"Kalinga Architecture",text:"3 styles: ① Rekha Deul — curvilinear shikhara tower ② Pidha Deul — flat stepped jagamohana hall ③ Khakhara Deul — barrel vault for goddess temples. Found ONLY in Odisha — unique to the world!",color:"#a06010"},
+      {label:"Yayati I",text:"Greatest Somavamshi king. Expanded from Sonepur to coast. Captured Bhubaneswar and made it capital. Began Lingaraj Temple. Name 'Yayati' from ancient Puranic Lunar king — claiming mythological continuity.",color:"#c97a10"},
+      {label:"Jajpur (Viraja Kshetra)",text:"Made Jajpur one of Odisha's holiest cities. Home of Viraja Temple — one of the 51 Shakti Pithas. Vaitarani River at Jajpur sacred for ancestral rites. Still a major pilgrimage center.",color:"#a06010"},
+    ],
+    rulers:[
+      {label:"Founder",name:"Sivakaradeva (Janmejaya I)"},
+      {label:"Greatest",name:"Yayati I (Mahasivagupta)"},
+      {label:"Last Strong",name:"Udyotakeshari"},
+    ],
+    details:`<h4>Background & Capital</h4>
+<p>Founded ~882 CE in western Odisha at <span class="imp">Suvarnapura (Sonepur)</span> — note: punch marked coins from Nanda dynasty were also found here! This ancient site spans 2000 years of Odishan history. Capital later moved to <span class="highlight">Bhubaneswar</span>.</p>
+<h4>Bhubaneswar — Ekamra Kshetra</h4>
+<p>Under Somavamshis, Bhubaneswar became the <span class="imp">Ekamra Kshetra</span> (Sacred Grove of the Single Mango Tree). At peak: <span class="imp">approximately 7000 temples!</span> Today about 700 survive. All built around the sacred <span class="highlight">Bindu Sagar</span> lake — believed to contain waters from all sacred rivers.</p>
+<h4>Key Temples</h4>
+<ul>
+<li><span class="imp">Mukteshvara Temple (~10th century)</span> — "Gem of Odishan Architecture." Famous for its <span class="highlight">torana</span> (ornamental gateway) — unique in Odishan temple design.</li>
+<li><span class="imp">Lingaraj Temple</span> — Main tower <span class="highlight">55 meters tall</span>! Complex of 150 smaller temples. Dedicated to Tribhuvaneshvara (Shiva as lord of three worlds). Still active — non-Hindus cannot enter compound.</li>
+<li><span class="imp">Rajarani Temple (~11th century)</span> — Named after Raja-Rani sandstone. No deity inside! Famous for beautiful female figures — nayikas, apsaras, dikpalas.</li>
+<li><span class="imp">Brahmesvara Temple (1058 CE)</span> — Precisely dated by inscription. Four subsidiary shrines. Beautiful erotic carvings.</li>
+</ul>
+<h4>Kalinga Architecture — 3 Styles</h4>
+<ul>
+<li><span class="imp">Rekha Deul</span> — Curvilinear (curved inward) tower (shikhara) over the main shrine</li>
+<li><span class="imp">Pidha Deul</span> — Jagamohana (assembly hall) with stepped horizontal layers</li>
+<li><span class="imp">Khakhara Deul</span> — Rectangular barrel-roofed structure; mainly for Shakti temples</li>
+</ul>
+<h4>Decline</h4>
+<p>Weakened by succession disputes. Eastern Ganga dynasty rose since ~1078 CE and gradually absorbed Somavamshi territories. Last Somavamshi traces disappear around <span class="imp">1110 CE</span>.</p>`
+  },
+  {
+    id:8, emoji:"🌟", name:"Eastern Ganga Dynasty", period:"1078 – 1434 CE",
+    mword:"Gaye", color:"#8b1a00", light:"#fde8e0",
+    age:"Golden Age",
+    firstRuler:"Anantavarman Chodaganga", lastRuler:"Bhanudeva IV", keyRuler:"Anantavarman + Narasimhadeva I",
+    capital:"Cuttack (admin) · Puri (spiritual)",
+    keynotes:[
+      {label:"⭐ GOLDEN AGE",text:"Greatest era in Odishan history. Empire from Bengal delta (north) to Krishna-Godavari delta (south). Odia language, Odissi dance, Odia literature — ALL BORN HERE.",color:"#8b1a00"},
+      {label:"Anantavarman Chodaganga",text:"Reigned ~70 years (1078–1147 CE)! One of India's longest reigns. Built the JAGANNATH TEMPLE at Puri — 65 meters tall, 10.9 acres compound! Also patron of Odia culture. His name 'Chodaganga' suggests Chola-Ganga lineage.",color:"#7a1500"},
+      {label:"Jagannath Temple",text:"One of 4 Hindu Dhamas. 65m tall tower! 30 structures in 10.9 acre complex. 6000 daily servitors performing 120 services. 56 food items (Chhappan Bhog) daily. Rath Yatra = world's largest chariot festival! English word 'JUGGERNAUT' comes from Jagannath!",color:"#8b1a00"},
+      {label:"Narasimhadeva I + Konark",text:"Built KONARK SUN TEMPLE (1238–1250 CE) to celebrate victory over Bengal Sultanate. 24 stone wheels = functional SUNDIALS telling time! 7 horses. 'Black Pagoda' to European sailors used for navigation! UNESCO World Heritage Site 1984.",color:"#7a1500"},
+      {label:"Konark Facts",text:"12 years construction, 1200 artisans, Chief architect: Bisu Maharana. Made of Chlorite stone + Khondalite stone. Original main tower ~70m — has collapsed. Only Jagamohana (dance hall) fully stands today.",color:"#8b1a00"},
+      {label:"Rath Yatra Chariots",text:"Jagannath's chariot 'NANDIGHOSA' — 45 feet, 16 wheels. Balabhadra's 'TALADHWAJA' — 44 feet, 14 wheels. Subhadra's 'DARPADALANA' — 43 feet, 12 wheels. Built fresh every year from Neem wood!",color:"#7a1500"},
+    ],
+    rulers:[
+      {label:"Greatest",name:"Anantavarman Chodaganga"},
+      {label:"Builder of Konark",name:"Narasimhadeva I"},
+      {label:"Last",name:"Bhanudeva IV"},
+    ],
+    details:`<h4>Origin</h4>
+<p>The Eastern Gangas claimed descent from the <span class="imp">Gangas of South India</span> (Mysore region) and Lord Shiva. Not related to the Ganga river dynasty of Bengal. They rose from the Kalinganagara region (south Odisha/north Andhra border).</p>
+<h4>Territory at Peak</h4>
+<ul>
+<li>North: Bengal delta (Ganga river mouth)</li>
+<li>South: Krishna-Godavari delta</li>
+<li>One of the largest empires in Eastern India's history</li>
+</ul>
+<h4>Jagannath Temple — Key Facts</h4>
+<ul>
+<li>Built by <span class="imp">Anantavarman Chodaganga</span>. Construction began ~1135 CE.</li>
+<li>Tower: <span class="imp">65 meters (214 feet)</span> tall. Made of Khondalite stone.</li>
+<li>Compound: <span class="highlight">10.9 acres</span> with 30 different structures</li>
+<li><span class="imp">6000 daily servitors</span> performing 120 different services</li>
+<li>Mahaprasad (sacred food) breaks caste barriers — all castes eat together!</li>
+<li>Idol made of <span class="imp">Neem wood</span> — replaced every 12–19 years in the Nabakalebara ritual</li>
+<li>The English word <span class="imp">JUGGERNAUT</span> (unstoppable force) comes from "Jagannath"</li>
+</ul>
+<h4>Konark Sun Temple</h4>
+<ul>
+<li>Built by <span class="imp">Narasimhadeva I</span> (1238–1264 CE)</li>
+<li>Built to celebrate victory over Bengal Sultanate</li>
+<li>Designed as a giant chariot of Surya (Sun God)</li>
+<li><span class="imp">24 stone wheels</span> (12 on each side), each ~9.9 feet diameter — functional sundials!</li>
+<li>7 stone horses pulling the chariot</li>
+<li>12 years construction, 1200 artisans, Chief architect: <span class="highlight">Bisu Maharana</span></li>
+<li>Called <span class="imp">"Black Pagoda"</span> by European sailors — used as navigation landmark</li>
+<li><span class="imp">UNESCO World Heritage Site</span> since 1984</li>
+<li>Main tower (~70m) has collapsed. Only Jagamohana survives fully.</li>
+</ul>
+<h4>Cultural Achievements</h4>
+<ul>
+<li>Odia script fully evolved and matured</li>
+<li><span class="imp">Odissi Dance</span> developed in temples — Devadasis (Maharis) and Gotipua traditions</li>
+<li><span class="imp">Sarala Das</span> — "Adikavi" (first poet) of Odia — wrote Odia Mahabharata in 15th century</li>
+<li>Puri joined Badrinath, Dwarka, Rameswaram as the four sacred Hindu Dhamas</li>
+</ul>`
+  },
+  {
+    id:9, emoji:"☀️", name:"Gajapati / Surya Dynasty", period:"1434 – 1541 CE",
+    mword:"Sunke", color:"#c9690a", light:"#fef0e0",
+    age:"Medieval",
+    firstRuler:"Kapilendra Deva", lastRuler:"Mukunda Deva", keyRuler:"Kapilendra Deva",
+    capital:"Cuttack",
+    keynotes:[
+      {label:"Gajapati Title",text:"GAJA = Elephant, PATI = Lord. 'Lord of Elephants.' One of THREE great powers of medieval India alongside Delhi Sultanate (Ashvapati) and Vijayanagara (Narapati).",color:"#c9690a"},
+      {label:"Kapilendra Deva",text:"Founded dynasty in 1434 CE. Military genius. Built Odisha's LARGEST EVER EMPIRE — from GANGA river (Bengal) in north to KAVERI river (Tamil Nadu) in south! ~2000 km from north to south!",color:"#a85008"},
+      {label:"Chhera Pahanra",text:"PURUSHOTTAMA DEVA started tradition: Gajapati king sweeps the road before Jagannath's Rath Yatra chariot with a GOLDEN BROOM. Called 'Chhera Pahanra' — showing even mightiest king is servant of God. STILL CONTINUES TODAY!",color:"#c9690a"},
+      {label:"Chaitanya Mahaprabhu",text:"PRATAPARUDRA DEVA's time: Sri Chaitanya Mahaprabhu (1486–1534 CE) lived in Puri for his last 18 YEARS! His ecstatic Kirtan (devotional singing) revolutionized Vaishnavism. Prataparudra became his devoted follower.",color:"#a85008"},
+      {label:"Panchasakha – 5 Saints",text:"5 great Odia Bhakti saints: ① Balaram Das (Odia Ramayana) ② Jagannath Das (Odia Bhagavata — most important Odia literary work, like Tulsidas's Ramcharitmanas!) ③ Achyutananda Das ④ Ananta Das ⑤ Yasovanta Das",color:"#c9690a"},
+      {label:"Decline",text:"Vijayanagara took southern territories. Bengal Sultanate pressed from north. Last Gajapati MUKUNDA DEVA killed in 1568 by Afghan general Kalapahad. Ended 2000 years of Hindu independent rule over Odisha.",color:"#a85008"},
+    ],
+    rulers:[
+      {label:"Founder",name:"Kapilendra Deva (1434)"},
+      {label:"Tradition-setter",name:"Purushottama Deva"},
+      {label:"Last Great",name:"Prataparudra Deva"},
+    ],
+    details:`<h4>Founding</h4>
+<p><span class="imp">Kapilendra Deva</span> was originally a minister/general under the last weak Eastern Ganga ruler. He usurped the throne in <span class="highlight">1434 CE</span>. His military genius quickly validated his rule. Capital: Cuttack.</p>
+<h4>Kapilendra Deva's Empire — Ganga to Kaveri</h4>
+<ul>
+<li>North: pushed to the <span class="imp">Ganga river</span> (Bengal)</li>
+<li>South: pushed to the <span class="imp">Kaveri river</span> (Tamil Nadu) — remarkable!</li>
+<li>Defeated Bengal Sultanate, Bahmani Sultanate, and many southern kingdoms</li>
+<li>Roughly <span class="imp">2000 km from north to south</span> — Odisha's LARGEST EVER territorial extent</li>
+</ul>
+<h4>The Chhera Pahanra Tradition</h4>
+<p>During Rath Yatra at Puri, the Gajapati king personally <span class="imp">sweeps the road before Lord Jagannath's chariot</span> with a golden broom and fans the deity. This act shows even the mightiest king is a humble servant before God. <span class="highlight">This tradition continues to this day</span> — the current Gajapati descendant comes to Puri every Rath Yatra and sweeps in gold-embroidered robes.</p>
+<h4>Chaitanya Mahaprabhu in Puri</h4>
+<p>Sri Chaitanya Mahaprabhu (1486–1534 CE) came to Puri in <span class="highlight">1516 CE</span> and lived there for his last <span class="imp">18 years</span>! His ecstatic devotion, dancing in streets, and Kirtan singing revolutionized Vaishnavism across India. Prataparudra became his devoted follower. This deepened Vaishnavism in Odisha permanently.</p>
+<h4>The Panchasakha (Five Friends)</h4>
+<ul>
+<li><span class="imp">Balaram Das</span> — wrote Jagamohan Ramayana (Odia Ramayana); called "Atibadi"</li>
+<li><span class="imp">Jagannath Das</span> — wrote Odia Bhagavata (Shreemad Bhagavatam in Odia) — the most important Odia literary work EVER; like Tulsidas's Ramcharitmanas for Hindi</li>
+<li><span class="imp">Achyutananda Das</span> — prolific writer; known for prophetic "Malika" texts</li>
+<li><span class="imp">Ananta Das</span> — devotional poet</li>
+<li><span class="imp">Yasovanta Das</span> — philosopher-poet</li>
+</ul>
+<p>All five wrote in <span class="highlight">simple Odia</span> (not Sanskrit) — making religion accessible. They also challenged caste hierarchy — preaching equality before Jagannath.</p>`
+  },
+  {
+    id:10, emoji:"🗡️", name:"Afghan / Karrani Rule", period:"1568 – 1592 CE",
+    mword:"Meri", color:"#3a5a3a", light:"#e0f0e0",
+    age:"Foreign Rule",
+    firstRuler:"Sulaiman Khan Karrani", lastRuler:"Nisar Khan", keyRuler:"Kalapahad (general)",
+    capital:"Cuttack",
+    keynotes:[
+      {label:"How They Came",text:"1568 CE: Sulaiman Khan Karrani (Afghan ruler of Bengal) sent general KALAPAHAD to conquer Odisha. Last Gajapati MUKUNDA DEVA was killed. Ended ~2000 years of Hindu independent rule.",color:"#3a5a3a"},
+      {label:"Kalapahad",text:"Name means 'Black Mountain.' One of the most feared figures in Odishan history. Blamed for: attacking Jagannath Temple at Puri, damaging Konark Sun Temple, attacking Lingaraj Temple. 'Kalapahad' still used as a villain name in Odishan folk tales.",color:"#2a4a2a"},
+      {label:"Duration",text:"Only 24 years (1568–1592) — the SHORTEST major rule period. The Karranis were themselves fighting the expanding Mughals from the west.",color:"#3a5a3a"},
+      {label:"Nature of Rule",text:"Revenue extraction only. Local Odishan chiefs (zamindars) retained some power. Interior of Odisha remained practically independent — Afghans couldn't control forest areas.",color:"#2a4a2a"},
+      {label:"End",text:"1576: Akbar defeated Afghans at Battle of Rajmahal (Bengal) — Afghan power shattered. 1592: Mughal general Raja Man Singh took Odisha from remaining Afghan holdouts.",color:"#3a5a3a"},
+      {label:"Significance",text:"First foreign conquest of Odisha. Marked the traumatic end of ancient/medieval Hindu Odishan glory. A turning point from which independent Odishan rule never returned until 1947.",color:"#2a4a2a"},
+    ],
+    rulers:[
+      {label:"Afghan Chief",name:"Sulaiman Khan Karrani"},
+      {label:"Feared General",name:"Kalapahad"},
+      {label:"Last Afghan",name:"Nisar Khan"},
+    ],
+    details:`<h4>Conquest of 1568</h4>
+<p>After Gajapati power collapsed, Odisha became vulnerable. Sulaiman Khan Karrani, the Afghan ruler of Bengal, sent his commander <span class="imp">Kalapahad</span> (possibly a converted Hindu named Rajiv Lochan Ray). <span class="highlight">Last Gajapati king Mukunda Deva was killed in 1568</span> — ending approximately 2000 years of Hindu independent rule over Odisha for the first time.</p>
+<h4>Kalapahad — The Temple Destroyer</h4>
+<p>"Kalapahad" means <span class="imp">Black Mountain</span>. He is blamed in Odishan tradition for:</p>
+<ul>
+<li>Attacking and desecrating <span class="imp">Jagannath Temple at Puri</span></li>
+<li>Damaging <span class="imp">Konark Sun Temple</span> (historians debate extent)</li>
+<li>Attacking <span class="imp">Lingaraj Temple</span> at Bhubaneswar</li>
+</ul>
+<p>Kalapahad remains a villain in Odishan folk tales and songs even today. The name itself is synonymous with destruction in Odishan cultural memory.</p>
+<h4>Administration</h4>
+<p>Afghans primarily interested in <span class="imp">revenue extraction</span> only. Local zamindars allowed to continue if they paid tribute. Interior hill and forest areas remained practically independent — the Afghans couldn't penetrate them. This is relevant to areas like Koraput, Gupteswar, and similar inaccessible terrain.</p>
+<h4>End of Afghan Rule</h4>
+<p>In 1576, Akbar defeated the Afghans at the <span class="imp">Battle of Rajmahal</span> — shattering Afghan power in eastern India. In <span class="highlight">1592</span>, Mughal general Raja Man Singh took Odisha from the remaining Afghan holdout Nisar Khan.</p>`
+  },
+  {
+    id:11, emoji:"🏯", name:"Mughal Rule", period:"1592 – 1751 CE",
+    mword:"Maa", color:"#2a5a6a", light:"#ddf0f5",
+    age:"Foreign Rule",
+    firstRuler:"Raja Man Singh (Mughal governor)", lastRuler:"(Nawab-era governors)", keyRuler:"Emperor Akbar / Aurangzeb",
+    capital:"Cuttack",
+    keynotes:[
+      {label:"How Mughals Came",text:"1592 CE: Akbar's general RAJA MAN SINGH (a Rajput Hindu!) defeated remaining Afghans and took Odisha. It became a Subah (province) of Mughal Empire. Capital: Cuttack.",color:"#2a5a6a"},
+      {label:"Akbar — Tolerant",text:"Jagannath Temple was protected. Akbar issued royal firman (order) granting tax exemptions to the temple. Trade and religious life continued largely uninterrupted.",color:"#1a4a5a"},
+      {label:"Aurangzeb — Hostile",text:"~1692 CE: Aurangzeb ordered restrictions on Jagannath Temple. Temple priests secretly REMOVED the Jagannath idol! Hidden near Chilika Lake region for safety. Brought back after the immediate threat passed.",color:"#2a5a6a"},
+      {label:"Interior Independence",text:"Garjat kingdoms (Koraput, Mayurbhanj, Keonjhar, Bastar etc.) NEVER fully came under Mughal control. The inaccessible forests and mountains protected them — these exact areas you visited!",color:"#1a4a5a"},
+      {label:"British EIC First Factory",text:"1633 CE: British East India Company established its FIRST factory in Bengal-Odisha region at HARIHARPUR (near Cuttack)! Dutch EIC also present at Pipili. These trading posts were the seed of future British rule.",color:"#2a5a6a"},
+      {label:"After Aurangzeb (1707)",text:"Mughal empire rapidly collapsed. Odisha governors became autonomous and weak. Bengal Nawabs tried to control Odisha. Power vacuum exploited by Marathas who took Odisha in 1751.",color:"#1a4a5a"},
+    ],
+    rulers:[
+      {label:"Conqueror",name:"Raja Man Singh (1592)"},
+      {label:"Tolerant",name:"Emperor Akbar"},
+      {label:"Hostile",name:"Emperor Aurangzeb"},
+    ],
+    details:`<h4>Conquest by Raja Man Singh — 1592</h4>
+<p><span class="imp">Raja Man Singh</span> — a Rajput Hindu general in Akbar's service — was appointed Governor of Bengal. In <span class="highlight">1592</span>, he defeated the remaining Afghan resistance (Nisar Khan) and brought Odisha formally into the Mughal Empire as a <span class="imp">Subah (province)</span>.</p>
+<h4>Mughal Administrative Structure</h4>
+<ul>
+<li>Odisha Subah divided into <span class="imp">Sarkars (districts)</span> → Parganas (sub-districts)</li>
+<li>Major Sarkars: Cuttack, Jaleswar, Katak-i-Jajnagar, Manad (Sambalpur region)</li>
+<li><span class="highlight">Faujdar</span> — military commander; <span class="highlight">Amil</span> — revenue officer</li>
+</ul>
+<h4>Akbar — Tolerant Period</h4>
+<p>Jagannath Temple was protected. Akbar reportedly issued a <span class="imp">firman</span> granting tax exemptions. Trade continued. The British East India Company established their <span class="imp">first factory at Hariharpur (near Cuttack) in 1633</span> — the very seed of British expansion in eastern India!</p>
+<h4>Aurangzeb — Crisis Period</h4>
+<p>In <span class="highlight">~1692 CE</span>, Aurangzeb ordered action against the Jagannath Temple. Temple priests secretly removed the sacred idol, hiding it <span class="imp">near Chilika Lake</span> for approximately a year. The temple was partially desecrated. When the immediate threat passed, the idol was brought back secretly.</p>
+<h4>Interior Odisha — Never Fully Controlled</h4>
+<p>The <span class="imp">Garjat (princely state) kingdoms</span> — Koraput, Mayurbhanj, Keonjhar, Gangpur, Bastar — were effectively independent. The dense forests and mountains made Mughal control superficial. Areas you visited like Koraput and Gupteswar were exactly this kind of inaccessible terrain.</p>
+<h4>Decline</h4>
+<p>After Aurangzeb's death (1707), the Mughal empire rapidly disintegrated. Odisha's governors became increasingly autonomous and weak. The Maratha Confederacy, rapidly expanding under the Peshwas, exploited this power vacuum and took Odisha in <span class="imp">1751</span>.</p>`
+  },
+  {
+    id:12, emoji:"🐴", name:"Maratha Rule", period:"1751 – 1803 CE",
+    mword:"Bolee", color:"#8a4a0a", light:"#f5e8d8",
+    age:"Foreign Rule",
+    firstRuler:"Raghuji Bhonsle I (Nagpur)", lastRuler:"(Defeated by British 1803)", keyRuler:"Raghuji Bhonsle I",
+    capital:"Nagpur (distant) / Cuttack (local)",
+    keynotes:[
+      {label:"Who Were They",text:"BHONSLE clan of NAGPUR — a branch of the Maratha Confederacy. East India was their domain under the Peshwa system. 1751 CE: Raghuji Bhonsle's general Bhaskar Ram Kolhatkar invaded and took Odisha from weak Mughal governor.",color:"#8a4a0a"},
+      {label:"BARGIS — The Terror 😱",text:"The Maratha cavalry raiders were called 'BARGIS' (Bargirs = daily-paid mercenary horsemen). The word became synonymous with TERROR and LOOT in both Bengal and Odisha. Famous Odishan lullaby still sung: 'The Bargis have come to the land — they eat the grain, take the cattle!' Even now 'Bargi' is a word for extreme fear.",color:"#7a3a08"},
+      {label:"Tax Farming Brutality",text:"Nagpur was far away — they sold tax collection rights to middlemen (amaldars/zamindars). These middlemen paid a lump sum upfront then extracted MAXIMUM from people. NO upper limit. Non-payment = torture, imprisonment, property seizure.",color:"#8a4a0a"},
+      {label:"Even Pilgrims Taxed!",text:"Pilgrims coming to Puri Jagannath Temple were CHARGED ENTRY FEES! This was considered deeply sacrilegious. Fishermen taxed for fishing. Weavers for weaving. Everything possible was taxed.",color:"#7a3a08"},
+      {label:"No Development",text:"Odisha was a PURE EXTRACTION COLONY of Nagpur. No schools, no irrigation, no welfare. Only roads for military and revenue purposes. The Bhonsles were far away and didn't care about Odisha's welfare.",color:"#8a4a0a"},
+      {label:"British End",text:"Second Anglo-Maratha War 1803: British general Colonel Harcourt and others took Odisha. CUTTACK FELL TO BRITISH ON SEPTEMBER 14, 1803. Maratha rule ended after 52 years.",color:"#7a3a08"},
+    ],
+    rulers:[
+      {label:"Conqueror",name:"Raghuji Bhonsle I"},
+      {label:"General",name:"Bhaskar Ram Kolhatkar"},
+      {label:"Clan",name:"Bhonsle of Nagpur"},
+    ],
+    details:`<h4>The Bargi Lullaby</h4>
+<p>The Maratha cavalry raiders (Bargis) were so feared that a lullaby was composed about them — <span class="imp">still sung in Odisha today</span>:</p>
+<p><em>"Hush my child, don't cry, for the Bargis have come to the land — they eat the grain, take away the cattle, we have nothing left, they have ruined everything..."</em></p>
+<p>This lullaby passed down for generations shows how <span class="highlight">deeply traumatic</span> the Maratha period was for common Odishans. Even today "Bargi" means extreme fear/terror.</p>
+<h4>The Tax Farming System</h4>
+<ul>
+<li>Bhonsles in Nagpur were too far to directly administer Odisha</li>
+<li>They <span class="imp">sold tax rights</span> to middlemen (amaldars/zamindars) for a lump sum</li>
+<li>Middlemen then extracted as much as possible to recover money and profit</li>
+<li><span class="highlight">NO upper limit</span> on extraction — peasants could be tortured or imprisoned for non-payment</li>
+<li>Even <span class="imp">pilgrims to Puri Jagannath Temple were charged entry fees</span> — deeply resented</li>
+<li>Everything taxed: agriculture, roads (toll), fishing, weaving</li>
+</ul>
+<h4>Positive Aspects (Few)</h4>
+<ul>
+<li>Jagannath Temple not attacked — Marathas were Hindu</li>
+<li>Some road building for military/revenue purposes</li>
+<li>Trade not completely destroyed</li>
+</ul>
+<h4>End — 1803</h4>
+<p>The British East India Company and Maratha Confederacy clashed in the <span class="imp">Second Anglo-Maratha War</span>. British forces moved against Odisha. <span class="highlight">Cuttack fell to the British on September 14, 1803</span>. Maratha rule ended after only 52 years — but the trauma lasted generations in Odishan memory.</p>`
+  },
+  {
+    id:13, emoji:"🇬🇧", name:"British Rule", period:"1803 – 1947 CE",
+    mword:"— India", color:"#2a3a6a", light:"#e0e4f5",
+    age:"Colonial",
+    firstRuler:"East India Company (1803)", lastRuler:"Crown Rule (ended 1947)", keyRuler:"Bakshi Jagabandhu (rebel)",
+    capital:"Cuttack / Calcutta (Bengal Presidency)",
+    keynotes:[
+      {label:"Cruel Division",text:"British split Odishan territories into THREE provinces: ① Bengal Presidency (coastal Odisha) ② Central Provinces (Sambalpur) ③ Madras Presidency (Ganjam, Vizag). Odia people had NO official status for their language in ANY province!",color:"#2a3a6a"},
+      {label:"PAIKA REBELLION 1817 ⚔️",text:"India's FIRST War of Independence — 40 YEARS before 1857! BAKSHI JAGABANDHU led the Paikas (traditional warrior class whose land rights British abolished). March 1817: Attacked British posts, killed officers, liberated areas near Puri and Khurda. Suppressed brutally. Jagabandhu died in captivity 1829.",color:"#1a2a5a"},
+      {label:"Great Famine 1866",text:"Na Anka Durviksha — monsoon failed 1865. ~1/3 of Odisha's population died (approximately 10 lakh people)! British continued exporting grain even during famine. One of history's worst famines. Permanently damaged British credibility.",color:"#2a3a6a"},
+      {label:"Trinity of Odishan Renaissance",text:"① MADHUSUDAN DAS — first Odishan graduate and lawyer (called to bar in England!), fought for Odishan rights ② FAKIR MOHAN SENAPATI — wrote first Odia novel 'Chha Maana Atha Guntha' (1902), proved Odia was rich literary language ③ GOPABANDHU DAS — 'Utkalmani', founded 'The Samaj' newspaper (still Odisha's most read), freedom fighter",color:"#1a2a5a"},
+      {label:"Separate Province 1936!",text:"APRIL 1, 1936: Odisha became a SEPARATE PROVINCE based on the Odia language. This was India's FIRST LINGUISTIC STATE — formed before Independence! UTKAL DIVAS celebrated every April 1.",color:"#2a3a6a"},
+      {label:"Freedom Movement",text:"Gopabandhu Das joined Gandhi's Non-Cooperation Movement. Odishans participated in Civil Disobedience and Quit India movements. Salt Satyagraha 1930 had Odishan participants boiling sea salt on the Odishan coast.",color:"#1a2a5a"},
+    ],
+    rulers:[
+      {label:"Hero",name:"Bakshi Jagabandhu"},
+      {label:"Renaissance",name:"Gopabandhu Das (Utkalmani)"},
+      {label:"Literary",name:"Fakir Mohan Senapati"},
+    ],
+    details:`<h4>The Cruel Division</h4>
+<p>British split Odishan-speaking people into THREE provinces: <span class="imp">Bengal Presidency</span> (coastal Odisha), <span class="imp">Central Provinces</span> (Sambalpur), and <span class="imp">Madras Presidency</span> (Ganjam, Vizagapatnam). Odia had no official status in any! In Madras Presidency, Telugu was imposed on Odia-speaking people — deeply resented.</p>
+<h4>Paika Rebellion — 1817 (India's FIRST Freedom Revolt)</h4>
+<ul>
+<li><span class="imp">Paikas</span> = traditional warrior class of Odisha under the Gajapati kings</li>
+<li>British abolished their <span class="highlight">Nishkar (tax-free) land grants</span>, seized their lands, abolished their privileges</li>
+<li><span class="imp">Bakshi Jagabandhu Bidyadhar</span> — military chief of deposed Raja of Khurda — led the uprising</li>
+<li><span class="highlight">March 1817</span>: Attacked British police posts, killed British officers, liberated areas near Puri and Khurda</li>
+<li>Rebellion spread across Odisha — zamindars, tribals, common people joined</li>
+<li>Brutally suppressed; villages burned; Jagabandhu captured in 1825, died in captivity 1829</li>
+<li>Officially recognized by Government of India as <span class="imp">India's First War of Independence</span> — 40 years before 1857!</li>
+<li>200th anniversary celebrated nationally in 2017</li>
+</ul>
+<h4>Great Famine of 1866 — Na Anka Durviksha</h4>
+<p>Monsoon failed in 1865. British administration responded inadequately. <span class="imp">Approximately 1/3 of Odisha's population died</span> — around 10 lakh (1 million) people. British continued exporting grain even during the famine. One of history's worst human disasters.</p>
+<h4>The Three Heroes</h4>
+<ul>
+<li><span class="imp">Madhusudan Das</span> — "Madhubabu"; first Odishan graduate; first Odishan lawyer (called to bar in England); founded Utkal Union Conference (1903); fought to keep Odishan territories together</li>
+<li><span class="imp">Fakir Mohan Senapati</span> — "Vyasa of Odia Literature"; wrote first Odia novel "Chha Maana Atha Guntha" (1902) — about land rights and exploitation; proved Odia is a rich literary language; recently adapted into Netflix web series!</li>
+<li><span class="imp">Gopabandhu Das</span> — "Utkalmani" (Gem of Utkal); founded "The Samaj" (still Odisha's most read Odia newspaper!); Satyabadi Forest School; joined Gandhi's movement; died at age 51</li>
+</ul>
+<h4>Separate Province — April 1, 1936</h4>
+<p>After decades of struggle, <span class="imp">Odisha became India's FIRST LINGUISTIC STATE</span> on April 1, 1936. Every year, <span class="highlight">April 1 is celebrated as Utkal Divas</span> — Odisha Day — a major state holiday.</p>`
+  },
+  {
+    id:14, emoji:"🇮🇳", name:"Independent India", period:"1947 CE – Present",
+    mword:"India!", color:"#1a6a35", light:"#e0f5e8",
+    age:"Modern",
+    firstRuler:"Harekrushna Mahtab (1st CM)", lastRuler:"Ongoing", keyRuler:"Naveen Patnaik (longest-serving CM)",
+    capital:"Bhubaneswar (new capital from 1948)",
+    keynotes:[
+      {label:"First CM & Capital",text:"August 15, 1947: Independence. HAREKRUSHNA MAHTAB became Odisha's FIRST Chief Minister. Bhubaneswar chosen as new capital (1948). German architect Otto Koenigsberger designed its master plan.",color:"#1a6a35"},
+      {label:"Princely States Integration",text:"Odisha had 26 princely states (Garjat kingdoms): Mayurbhanj, Keonjhar, Seraikela, Dhenkanal, Talcher, Gangpur, Bamra etc. Sardar Patel and V.P. Menon managed integration. Mayurbhanj — largest — merged in 1949.",color:"#0a5a25"},
+      {label:"Rourkela Steel Plant 1959",text:"One of India's first 3 steel plants (along with Bhilai and Durgapur). Built with WEST GERMAN technical collaboration. In Sundergarh district (tribal area). Nehru called it a 'Temple of Modern India.'",color:"#1a6a35"},
+      {label:"Mineral Wealth",text:"Iron ore (Keonjhar/Sundergarh — India's largest!), Chromite (Sukinda — one of WORLD's largest deposits!), Bauxite (Niyamgiri Hills, Koraput), Coal (Talcher), Manganese (Keonjhar), NICKEL (only significant Indian deposits!), Diamonds (Sambalpur, minor)",color:"#0a5a25"},
+      {label:"Cyclone — From Tragedy to Model",text:"1999 Super Cyclone: winds 260-270 km/h; 10,000+ KILLED. But 2019 Cyclone Fani (same strength!): only 64 DEATHS — 12 lakh people evacuated in 48 hours! UN and international agencies now study ODISHA'S MODEL as world standard for disaster management.",color:"#1a6a35"},
+      {label:"Cultural Legacy",text:"Odissi Dance (8 classical Indian dances). Pattachitra painting from Raghurajpur. Sambalpuri ikat (Bandha) saree — GI tagged. Silver filigree Tarakasi from Cuttack. Sand art — SUDARSAN PATTNAIK: multiple Guinness World Records! Bali Yatra: world's largest open-air fair.",color:"#0a5a25"},
+    ],
+    rulers:[
+      {label:"First CM",name:"Harekrushna Mahtab"},
+      {label:"Utkal Mani",name:"Gopabandhu Das"},
+      {label:"Longest CM",name:"Naveen Patnaik"},
+    ],
+    details:`<h4>August 15, 1947 — Independence</h4>
+<p>Odisha was already a separate province since 1936, so transition was smoother. <span class="imp">Harekrushna Mahtab</span> became the first Chief Minister. <span class="highlight">Bhubaneswar</span> was chosen as the new state capital (1948). German architect <span class="imp">Otto Koenigsberger</span> designed the master plan for new Bhubaneswar.</p>
+<h4>Integration of 26 Princely States</h4>
+<p><span class="imp">Sardar Vallabhbhai Patel</span> and his secretary V.P. Menon persuaded/pressured Odishan princely states to join India. Most signed relatively quickly. <span class="imp">Mayurbhanj</span> — the largest, with 1500 years of the Bhanj dynasty — was the last major Odishan state to merge, in <span class="highlight">1949</span>.</p>
+<h4>Rourkela Steel Plant — 1959</h4>
+<p>One of India's three initial modern steel plants (with Bhilai and Durgapur). Built in <span class="imp">Sundergarh district</span> with <span class="highlight">West German technical collaboration</span>. Nehru called industrial projects "Temples of Modern India." Also created complex issues of <span class="imp">tribal displacement</span> — a difficult legacy.</p>
+<h4>Mineral Wealth (India's Richest State)</h4>
+<ul>
+<li><span class="imp">Iron ore</span>: Keonjhar and Sundergarh — among India's largest deposits</li>
+<li><span class="imp">Chromite</span>: Sukinda Valley — one of WORLD's largest chromite deposits!</li>
+<li><span class="imp">Bauxite</span>: Niyamgiri Hills, Koraput (site of famous Dongria Kondh resistance against Vedanta mining)</li>
+<li><span class="imp">Coal</span>: Talcher and Ib Valley (Angul, Jharsuguda)</li>
+<li><span class="imp">Nickel</span>: Only significant nickel deposits in India!</li>
+</ul>
+<h4>The Cyclone Miracle</h4>
+<ul>
+<li><span class="imp">1999 Super Cyclone</span>: 260-270 km/h winds; 10,000+ killed; 1.5 crore affected; devastated coastal Odisha</li>
+<li><span class="imp">2019 Cyclone Fani</span>: Same intensity (250 km/h); <span class="highlight">only 64 deaths</span>; 12 lakh people evacuated in 48 hours!</li>
+<li>UN and international agencies now study <span class="imp">Odisha's disaster management model</span> as the world standard</li>
+</ul>
+<h4>Cultural Legacy</h4>
+<ul>
+<li><span class="imp">Odissi Dance</span>: Revived in 1950s by Guru Kelucharan Mohapatra; one of India's 8 classical dances</li>
+<li><span class="imp">Pattachitra</span>: Ancient scroll painting from Raghurajpur Heritage Crafts Village</li>
+<li><span class="imp">Sambalpuri Saree</span>: Ikat/Bandha technique; GI tagged; worn by Presidents and Prime Ministers!</li>
+<li><span class="imp">Tarakasi</span>: Silver filigree craft from Cuttack — "Silver City of Odisha"</li>
+<li><span class="imp">Sudarsan Pattnaik</span>: World's greatest sand sculptor; multiple Guinness World Records</li>
+<li><span class="imp">Bali Yatra</span>: World's largest open-air fair at Cuttack — commemorates ancient seafaring heritage</li>
+</ul>`
+  }
+];
+
+// ══════════════════════════════════════════════
+//  MCQ DATA
+// ══════════════════════════════════════════════
+const MCQS = [
+  // NANDA (6)
+  {q:"Who was the founder of the Nanda Dynasty?",opts:["Mahapadma Nanda","Dhanananda","Chandragupta Nanda","Ashoka Nanda"],ans:0,exp:"Mahapadma Nanda founded the Nanda dynasty. He was also called 'Ekarat' (Sole Sovereign) and was the first to formally conquer Kalinga.",tag:"Nanda Dynasty",color:"#8b4513"},
+  {q:"What was the capital of the Nanda Dynasty?",opts:["Takshashila","Ujjain","Pataliputra","Rajgriha"],ans:2,exp:"The Nanda capital was Pataliputra (modern Patna, Bihar), situated in the kingdom of Magadha.",tag:"Nanda Dynasty",color:"#8b4513"},
+  {q:"What did Mahapadma Nanda take away from Kalinga?",opts:["A golden throne","The Kalinga Jina statue (Jain idol)","Ashoka's edicts","Odishan war elephants"],ans:1,exp:"Mahapadma Nanda took the Kalinga Jina (sacred Jain idol) from Kalinga to Pataliputra as a war trophy — a great humiliation. Kharavela later recovered it!",tag:"Nanda Dynasty",color:"#8b4513"},
+  {q:"Where are Nanda period punch marked coins found in Odisha?",opts:["Konark and Puri","Cuttack and Sambalpur","Asurgarh (Kalahandi) and Sonepur","Dhauli and Jajpur"],ans:2,exp:"Punch Marked Coins of the Nanda period have been found at Asurgarh in Kalahandi district and Sonepur (Suvarnapura) — proving economic/administrative Nanda presence in Odisha.",tag:"Nanda Dynasty",color:"#8b4513"},
+  {q:"Why did Chanakya vow to destroy the Nanda dynasty?",opts:["They refused to pay tribute","Dhanananda publicly insulted and humiliated Chanakya","They attacked Takshashila University","They killed Chanakya's father"],ans:1,exp:"Dhanananda publicly humiliated and threw Chanakya (Kautilya) out of his court. Chanakya untied his shikha (sacred thread) and vowed not to tie it back until Nanda dynasty was destroyed.",tag:"Nanda Dynasty",color:"#8b4513"},
+  {q:"In what year was the Maurya Dynasty established at Pataliputra?",opts:["345 BCE","321 BCE","302 BCE","261 BCE"],ans:1,exp:"Chandragupta Maurya (trained and guided by Chanakya) established the Maurya Dynasty at Pataliputra in 322/321 BCE after killing Dhanananda.",tag:"Nanda Dynasty",color:"#8b4513"},
+
+  // MAURYA (9)
+  {q:"Did Chandragupta Maurya or his son Bindusar conquer Kalinga?",opts:["Yes, Chandragupta conquered it","Yes, Bindusar conquered it","No — Kalinga remained independent under both","Both tried but failed"],ans:2,exp:"Kalinga remained INDEPENDENT under both Chandragupta Maurya and his son Bindusar. Only Ashoka (Bindusar's son) conquered Kalinga in 261 BCE.",tag:"Maurya Dynasty",color:"#8b1a1a"},
+  {q:"In what year did the famous Kalinga War take place?",opts:["272 BCE","261 BCE","250 BCE","232 BCE"],ans:1,exp:"The Kalinga War took place in 261 BCE under Emperor Ashoka. The war was fought near the Daya River and Dhauli Hills near modern Bhubaneswar.",tag:"Maurya Dynasty",color:"#8b1a1a"},
+  {q:"According to Ashoka's own Rock Edict XIII, how many people were killed in the Kalinga War?",opts:["10,000","50,000","1,00,000","5,00,000"],ans:2,exp:"Ashoka's Rock Edict XIII records that 1,00,000 soldiers were killed, 1,50,000 were captured, and many more died from wounds and famine after the war.",tag:"Maurya Dynasty",color:"#8b1a1a"},
+  {q:"Where is Ashoka's Rock Edict located in Odisha near Bhubaneswar?",opts:["Khandagiri Hills","Udayagiri Hills (near Bhubaneswar)","Dhauli Hills","Chilika Lake"],ans:2,exp:"The famous Dhauli Rock Edict is located at Dhauli Hills near Bhubaneswar. It has a unique Elephant sculpture carved at its base and contains the Separate Kalinga Edicts.",tag:"Maurya Dynasty",color:"#8b1a1a"},
+  {q:"What was Emperor Ashoka called BEFORE he became Buddhist?",opts:["Dharmashoka","Priyadarshi","Chandashoka","Devanampiya"],ans:2,exp:"Before his transformation, Ashoka was known as 'Chandashoka' (Ashoka the Cruel) due to his ruthless nature. After the Kalinga War, he became 'Dharmashoka' (Ashoka of Righteousness).",tag:"Maurya Dynasty",color:"#8b1a1a"},
+  {q:"Where is the second major Ashokan rock edict located in Odisha (southern Odisha)?",opts:["Chilika Lake","Jaugada (Ganjam district)","Sonapur","Koraput"],ans:1,exp:"The Jaugada Rock Edict is located in Ganjam district (southern Odisha). Both Dhauli and Jaugada contain the unique 'Separate Kalinga Edicts' found nowhere else in India.",tag:"Maurya Dynasty",color:"#8b1a1a"},
+  {q:"Ashoka's unique Elephant sculpture is carved at the base of which Odishan site?",opts:["Udayagiri caves","Konark temple","Dhauli Rock Edict","Lingaraj Temple"],ans:2,exp:"The Dhauli Rock Edict near Bhubaneswar has a unique Elephant sculpture carved at its base, symbolizing the emergence of Buddhism after the Kalinga War.",tag:"Maurya Dynasty",color:"#8b1a1a"},
+  {q:"In which year was the modern Shanti Stupa (Peace Pagoda) built at Dhauli?",opts:["1947","1960","1972","1984"],ans:2,exp:"The Dhauli Shanti Stupa (Peace Pagoda) was built in 1972 by Japanese Buddhist organizations on the site of Ashoka's rock edict near Bhubaneswar.",tag:"Maurya Dynasty",color:"#8b1a1a"},
+  {q:"Who was the Buddhist monk who guided Ashoka to embrace Buddhism after the Kalinga War?",opts:["Mahendra","Nagasena","Upagupta","Bhadrabahu"],ans:2,exp:"Ashoka came under the spiritual influence of Buddhist monk Upagupta after the Kalinga War. He then embraced Buddhism and changed from 'Chandashoka' to 'Dharmashoka.'",tag:"Maurya Dynasty",color:"#8b1a1a"},
+  {q:"What did Chandragupta Maurya do in the later years of his life?",opts:["Led another war","Became a Buddhist monk","Became a Jain monk and fasted unto death","Retired to the Himalayas"],ans:2,exp:"Chandragupta Maurya abdicated the throne, became a Jain monk under sage Bhadrabahu, went south to Shravanabelagola (Karnataka) and fasted unto death (Sallekhana) — the Jain path of voluntary death.",tag:"Maurya Dynasty",color:"#8b1a1a"},
+
+  // MAHAMEGHAVAHANA (8)
+  {q:"What does 'Hathigumpha' mean?",opts:["Cave of Lions","Elephant Cave","Cave of Saints","Stone Inscription"],ans:1,exp:"'Hathigumpha' means 'Elephant Cave' — Hati (elephant) + Gumpha (cave). It is located at Udayagiri Hill near Bhubaneswar.",tag:"Mahameghavahana",color:"#4a6741"},
+  {q:"The Hathigumpha inscription was carved by which king?",opts:["Ashoka","Mahapadma Nanda","Kharavela","Samudragupta"],ans:2,exp:"The 17-line Hathigumpha inscription was carved by King Kharavela of the Mahameghavahana dynasty. It is essentially his autobiography — describing his achievements year by year.",tag:"Mahameghavahana",color:"#4a6741"},
+  {q:"In which script and language is the Hathigumpha inscription written?",opts:["Devanagari and Sanskrit","Brahmi script and Prakrit language","Telugu and Sanskrit","Odia and Prakrit"],ans:1,exp:"The Hathigumpha inscription is written in Brahmi script and Prakrit language — the same script used by Ashoka for his edicts.",tag:"Mahameghavahana",color:"#4a6741"},
+  {q:"Which foreign (Greek-Bactrian) king reportedly fled seeing Kharavela's army approaching Pataliputra?",opts:["Antiochus","Menander","Demetrius","Seleucus"],ans:2,exp:"According to the Hathigumpha inscription, the Yavana (Greek-Bactrian) king Demetrius was advancing toward Pataliputra but fled upon hearing of Kharavela's approaching army!",tag:"Mahameghavahana",color:"#4a6741"},
+  {q:"What did Kharavela recover from Magadha in his 13th year of reign?",opts:["Ashoka's pillar","The Kalinga Jina statue","A golden throne","Ancient manuscripts"],ans:1,exp:"In his 13th year, Kharavela marched to Magadha and recovered the sacred Kalinga Jina statue (Jain idol) that Mahapadma Nanda had taken from Kalinga centuries earlier — his proudest achievement.",tag:"Mahameghavahana",color:"#4a6741"},
+  {q:"How many rock-cut caves are there in total at Udayagiri and Khandagiri hills?",opts:["16 caves","22 caves","33 caves","47 caves"],ans:2,exp:"There are approximately 33 caves in total across both Udayagiri and Khandagiri hills. They were built/renovated under Kharavela's patronage as residences for Jain monks.",tag:"Mahameghavahana",color:"#4a6741"},
+  {q:"Which festival celebrates Odisha's ancient seafaring trade with Southeast Asia?",opts:["Rath Yatra","Durga Puja","Boita Bandana (Kartik Purnima)","Pana Sankranti"],ans:2,exp:"Boita Bandana (celebrated on Kartik Purnima) is when Odishans float small leaf boats into rivers and the sea, remembering their seafaring ancestors who traded with Bali, Java, Sumatra, Sri Lanka, Cambodia.",tag:"Mahameghavahana",color:"#4a6741"},
+  {q:"Which is the most elaborately carved cave at Udayagiri, also called the 'Queen's Cave'?",opts:["Hathigumpha","Rani Gumpha","Ganesha Gumpha","Manchapuri Gumpha"],ans:1,exp:"Rani Gumpha (Queen's Cave) is the most beautiful and elaborately carved cave at Udayagiri, featuring detailed sculptures of royal court scenes, battles, women, and nature.",tag:"Mahameghavahana",color:"#4a6741"},
+
+  // FRAGMENTED (3)
+  {q:"Which dynasty ruled South Kalinga (Ganjam-Srikakulam region) during the Fragmented Period?",opts:["Bhaumakaras","Shailodbhavas","Matharas","Nalas"],ans:2,exp:"The Matharas ruled South Kalinga (roughly modern Ganjam, Srikakulam, Vizianagaram) during the Fragmented Period. Kings had names ending in '-varman.'",tag:"Fragmented Period",color:"#4a4a6a"},
+  {q:"Samudragupta's famous Allahabad Pillar Inscription describes his conquests but his policy for east Indian kings was:",opts:["Full annexation and direct rule","Destruction and depopulation","Capture, release, accept as feudatory (tribute)","Marriage alliances only"],ans:2,exp:"Samudragupta's policy for eastern kings was to capture them, release them, and accept them as feudatory (tribute-paying) rulers. Odisha was NEVER directly a Gupta province.",tag:"Fragmented Period",color:"#4a4a6a"},
+  {q:"Which religion rose to dominance in Odisha during the Fragmented Period (1st–6th century CE)?",opts:["Jainism","Buddhism","Shaivism (Shiva worship)","Zoroastrianism"],ans:2,exp:"During the Fragmented Period, Shaivism (devotion to Shiva) rose to become the dominant religion in Odisha, while Buddhism and Jainism declined. This explains why later dynasties built great Hindu temples.",tag:"Fragmented Period",color:"#4a4a6a"},
+
+  // SHAILODBHAVA (4)
+  {q:"What does 'Shailodbhava' literally mean?",opts:["Born of the Sea","Born from the Rock/Mountain","Lord of the Earth","Born of Fire"],ans:1,exp:"'Shailodbhava' literally means 'Born from the Rock/Mountain' — Shaila (rock/mountain) + Udbhava (born from). It was likely a claim of divine or heroic origin.",tag:"Shailodbhava Dynasty",color:"#5a7a8a"},
+  {q:"Which Shailodbhava king successfully resisted the pressure of Emperor Harsha of Kanauj?",opts:["Sainyabhita","Madhyamaraja I","Madhavaraja II","Manabhita"],ans:2,exp:"Madhavaraja II was the most powerful Shailodbhava ruler who issued many copper plate grants and maintained Kongoda's independence against Emperor Harsha of Kanauj (606–647 CE) — a remarkable achievement.",tag:"Shailodbhava Dynasty",color:"#5a7a8a"},
+  {q:"The Shailodbhava dynasty ruled the coastal region known as:",opts:["Utkala","Kongoda","Kalinga","Kosal"],ans:1,exp:"The Shailodbhava dynasty ruled the Kongoda region — the coastal belt of southern Odisha, roughly modern Ganjam and coastal Puri districts.",tag:"Shailodbhava Dynasty",color:"#5a7a8a"},
+  {q:"Chinese traveler Xuanzang (Hiuen Tsang) visited India during whose reign?",opts:["Ashoka","Chandragupta Maurya","Emperor Harsha of Kanauj","Kharavela"],ans:2,exp:"Xuanzang (Hiuen Tsang) visited India during Emperor Harsha's reign (606–647 CE) and mentions Kalinga in his travel records — around the same time Shailodbhava's Madhavaraja II was resisting Harsha.",tag:"Shailodbhava Dynasty",color:"#5a7a8a"},
+
+  // BHAUMAKARA (6)
+  {q:"How many queens ruled INDEPENDENTLY under the Bhaumakara dynasty?",opts:["2 queens","4 queens","6 queens","8 queens"],ans:2,exp:"At least 6 queens ruled independently under the Bhaumakara dynasty — not as regents but as sovereign rulers. Names include: Tribhuvana Mahadevi I, II, III; Dharma Mahadevi; Prithvi Mahadevi; Vakula Mahadevi.",tag:"Bhaumakara Dynasty",color:"#7a3a8a"},
+  {q:"What is the 'Diamond Triangle of Buddhism' in Odisha?",opts:["Puri, Konark, Bhubaneswar","Ratnagiri, Udayagiri (Jajpur), Lalitgiri","Jajpur, Cuttack, Bhubaneswar","Khandagiri, Udayagiri (Bhubaneswar), Ratnagiri"],ans:1,exp:"The Diamond Triangle of Buddhism consists of Ratnagiri, Udayagiri (in Jajpur district — different from the Jain Udayagiri near Bhubaneswar!), and Lalitgiri — three great Buddhist monastery complexes that flourished under Bhaumakara patronage.",tag:"Bhaumakara Dynasty",color:"#7a3a8a"},
+  {q:"At which Buddhist site in Odisha were actual bone relic caskets found in gold and silver containers?",opts:["Ratnagiri","Udayagiri (Jajpur)","Lalitgiri","Dhauligiri"],ans:2,exp:"At Lalitgiri — the oldest Buddhist site in Odisha — excavations revealed a large central stupa with relic caskets containing actual bone relics in gold and silver containers!",tag:"Bhaumakara Dynasty",color:"#7a3a8a"},
+  {q:"The later Bhaumakara rulers patronized which form of Buddhism?",opts:["Theravada","Hinayana","Vajrayana (Tantric Buddhism)","Mahayana"],ans:2,exp:"Later Bhaumakara rulers patronized Vajrayana (Tantric Buddhism) — mixing Buddhist and Hindu tantric practices. Odisha became an important center of Tantric Buddhist art and philosophy.",tag:"Bhaumakara Dynasty",color:"#7a3a8a"},
+  {q:"What does 'Bhaumakara' mean?",opts:["Lords of the Sky","Lords of the Earth","Born of Fire","Lords of the Sea"],ans:1,exp:"'Bhaumakara' means 'Lords of the Earth' — Bhauma (earth/Bhumi) + Kara (maker/lord). They also claimed descent from the deity Bhuma.",tag:"Bhaumakara Dynasty",color:"#7a3a8a"},
+  {q:"In which district of Odisha are the three Buddhist monastery sites (Ratnagiri, Udayagiri, Lalitgiri) located?",opts:["Puri","Ganjam","Jajpur","Cuttack"],ans:2,exp:"All three sites of the Diamond Triangle of Buddhism — Ratnagiri, Udayagiri, and Lalitgiri — are located in Jajpur district of Odisha.",tag:"Bhaumakara Dynasty",color:"#7a3a8a"},
+
+  // SOMAVAMSHI (7)
+  {q:"What does 'Soma' mean in the name 'Somavamshi'?",opts:["Sun","Moon","Fire","Earth"],ans:1,exp:"'Soma' means Moon in Sanskrit. Somavamshi means 'Moon Dynasty' — they claimed descent from Chandra (Moon god). They were also called the Keshari (Lion) dynasty.",tag:"Somavamshi Dynasty",color:"#c97a10"},
+  {q:"Which Somavamshi-era temple is called the 'Gem of Odishan Architecture'?",opts:["Lingaraj Temple","Rajarani Temple","Mukteshvara Temple","Brahmesvara Temple"],ans:2,exp:"The Mukteshvara Temple is called the 'Gem of Odishan Architecture.' It is famous for its unique torana (ornamental gateway) and perfectly proportioned structure — though small, it is considered the perfect example of mature Kalinga architecture.",tag:"Somavamshi Dynasty",color:"#c97a10"},
+  {q:"How many temples were said to exist in Bhubaneswar at the peak of the Somavamshi period?",opts:["700 temples","1000 temples","3000 temples","7000 temples"],ans:3,exp:"At the peak of the Somavamshi period, Bhubaneswar (called Ekamra Kshetra) had approximately 7000 temples! Today about 700 survive — still an extraordinary number.",tag:"Somavamshi Dynasty",color:"#c97a10"},
+  {q:"What is the height of the Lingaraj Temple tower in Bhubaneswar?",opts:["35 meters","45 meters","55 meters","65 meters"],ans:2,exp:"The Lingaraj Temple's main tower (deul) is 55 meters tall. It is dedicated to Tribhuvaneshvara (Shiva as lord of three worlds) and has a complex of 150 smaller temples around it.",tag:"Somavamshi Dynasty",color:"#c97a10"},
+  {q:"In Kalinga architecture, what is the name of the curvilinear tower over the main shrine?",opts:["Pidha Deul","Rekha Deul","Khakhara Deul","Jagamohana"],ans:1,exp:"'Rekha Deul' is the curvilinear (slightly curved inward) tower over the main shrine, also called shikhara. 'Rekha' refers to the curved line of the tower.",tag:"Somavamshi Dynasty",color:"#c97a10"},
+  {q:"The Somavamshi dynasty's initial capital was at:",opts:["Bhubaneswar","Cuttack","Suvarnapura (Sonepur)","Puri"],ans:2,exp:"The Somavamshi dynasty was founded in western Odisha with its initial capital at Suvarnapura (modern Sonepur) — at the confluence of the Mahanadi and Tel rivers. They later moved the capital to Bhubaneswar.",tag:"Somavamshi Dynasty",color:"#c97a10"},
+  {q:"Which Somavamshi king expanded to the coast and made Bhubaneswar his capital?",opts:["Sivakaradeva I","Yayati I (Mahasivagupta Yayati I)","Udyotakeshari","Janmejaya II"],ans:1,exp:"Yayati I (Mahasivagupta Yayati I) — around 922–955 CE — was the greatest early Somavamshi ruler who expanded to the coast, captured Bhubaneswar (Ekamra Kshetra), and made it the capital. He also began the Lingaraj Temple.",tag:"Somavamshi Dynasty",color:"#c97a10"},
+
+  // EASTERN GANGA (10)
+  {q:"Who built the Jagannath Temple at Puri?",opts:["Kharavela","Narasimhadeva I","Anantavarman Chodaganga","Kapilendra Deva"],ans:2,exp:"The Jagannath Temple at Puri was built by Anantavarman Chodaganga (1078–1147 CE), the greatest Eastern Ganga ruler who reigned for nearly 70 years!",tag:"Eastern Ganga Dynasty",color:"#8b1a00"},
+  {q:"Who built the Konark Sun Temple?",opts:["Anantavarman Chodaganga","Narasimhadeva I","Bhanudeva I","Purushottama Deva"],ans:1,exp:"The Konark Sun Temple was built by Narasimhadeva I (1238–1264 CE) to celebrate his victory over the Bengal Sultanate. Construction took 12 years with 1200 artisans.",tag:"Eastern Ganga Dynasty",color:"#8b1a00"},
+  {q:"How many stone wheels does the Konark Sun Temple have?",opts:["12 wheels","16 wheels","24 wheels","36 wheels"],ans:2,exp:"The Konark Sun Temple has 24 elaborately carved stone wheels — 12 on each side — each about 9.9 feet in diameter. These wheels also function as sundials, telling exact time from the shadows cast by their spokes!",tag:"Eastern Ganga Dynasty",color:"#8b1a00"},
+  {q:"What did European sailors call the Konark Sun Temple?",opts:["White Pagoda","Golden Temple","Black Pagoda","Red Fort of the Sea"],ans:2,exp:"European sailors called the Konark Sun Temple the 'Black Pagoda' because of the dark appearance of its stone. The Puri Jagannath Temple was called the 'White Pagoda.' Both were used as navigation landmarks by sailors in the Bay of Bengal!",tag:"Eastern Ganga Dynasty",color:"#8b1a00"},
+  {q:"Which English word came from 'Jagannath'?",opts:["Journey","Jungle","Juggernaut","Juggle"],ans:2,exp:"The English word 'JUGGERNAUT' (meaning an unstoppable, crushing force) comes from 'Jagannath.' European travelers were stunned by the massive Rath Yatra chariot and the word entered the English language.",tag:"Eastern Ganga Dynasty",color:"#8b1a00"},
+  {q:"What is the height of the Jagannath Temple tower at Puri?",opts:["45 meters","55 meters","65 meters","75 meters"],ans:2,exp:"The Jagannath Temple tower is 65 meters (214 feet) tall. The temple complex covers 10.9 acres with 30 different structures. It was built by Anantavarman Chodaganga.",tag:"Eastern Ganga Dynasty",color:"#8b1a00"},
+  {q:"What is Jagannath's chariot called during the Rath Yatra?",opts:["Taladhwaja","Darpadalana","Nandighosa","Vijayaratha"],ans:2,exp:"Lord Jagannath's chariot is called 'NANDIGHOSA' — it is 45 feet tall with 16 wheels. Balabhadra's chariot is 'Taladhwaja' (44 feet, 14 wheels) and Subhadra's is 'Darpadalana' (43 feet, 12 wheels).",tag:"Eastern Ganga Dynasty",color:"#8b1a00"},
+  {q:"How many food items (Chhappan Bhog) are offered daily at the Jagannath Temple?",opts:["36 items","48 items","56 items","64 items"],ans:2,exp:"56 food items (called 'Chhappan Bhog') are offered to Lord Jagannath daily. The temple kitchen (world's largest) has 752 hearths. 6000 daily servitors perform 120 different services.",tag:"Eastern Ganga Dynasty",color:"#8b1a00"},
+  {q:"The Konark Sun Temple was designated as a UNESCO World Heritage Site in:",opts:["1972","1978","1984","1990"],ans:2,exp:"The Konark Sun Temple was inscribed as a UNESCO World Heritage Site in 1984, recognized as one of the greatest architectural achievements in human history.",tag:"Eastern Ganga Dynasty",color:"#8b1a00"},
+  {q:"Who was the chief architect of the Konark Sun Temple?",opts:["Vastudev Acharya","Dharma Maharana","Bisu Maharana","Kelu Maharana"],ans:2,exp:"The chief architect of the Konark Sun Temple was Bisu Maharana — a legendary master craftsman from the Maharana community of Odisha (traditionally carpenter-architects).",tag:"Eastern Ganga Dynasty",color:"#8b1a00"},
+
+  // GAJAPATI (7)
+  {q:"Who founded the Gajapati dynasty?",opts:["Prataparudra Deva","Purushottama Deva","Kapilendra Deva","Mukunda Deva"],ans:2,exp:"Kapilendra Deva founded the Gajapati dynasty in 1434 CE. He was originally a minister/general under the last weak Eastern Ganga ruler and usurped the throne.",tag:"Gajapati Dynasty",color:"#c9690a"},
+  {q:"What does the title 'Gajapati' mean?",opts:["Lord of Horses","Lord of Elephants","Lord of the Sea","Lord of Men"],ans:1,exp:"'Gajapati' means 'Lord of Elephants' — Gaja (elephant) + Pati (lord/master). Elephants were the most powerful military force of the era.",tag:"Gajapati Dynasty",color:"#c9690a"},
+  {q:"At its greatest extent under Kapilendra Deva, the Gajapati empire stretched from which river to which river?",opts:["Narmada to Krishnagiri","Brahmaputra to Godavari","Ganga river (Bengal) to Kaveri river (Tamil Nadu)","Yamuna to Tungabhadra"],ans:2,exp:"At its peak under Kapilendra Deva, the Gajapati empire stretched from the Ganga river (Bengal) in the north to the Kaveri river (Tamil Nadu) in the south — approximately 2000 km — the LARGEST territory Odisha ever controlled!",tag:"Gajapati Dynasty",color:"#c9690a"},
+  {q:"What is the name of the tradition where the Gajapati king sweeps the road before Jagannath's chariot?",opts:["Nabakalebara","Chhera Pahanra","Rath Yatra","Bahuda Yatra"],ans:1,exp:"'Chhera Pahanra' is the tradition where the Gajapati king personally sweeps the road before Lord Jagannath's chariot with a golden broom. Purushottama Deva is associated with establishing this tradition, which continues to this day.",tag:"Gajapati Dynasty",color:"#c9690a"},
+  {q:"Sri Chaitanya Mahaprabhu lived in Puri during whose reign and for how many years?",opts:["Kapilendra Deva — 12 years","Purushottama Deva — 8 years","Prataparudra Deva — 18 years","Mukunda Deva — 5 years"],ans:2,exp:"Sri Chaitanya Mahaprabhu came to Puri in 1516 CE during Prataparudra Deva's reign and lived there for his last 18 years! His ecstatic devotion revolutionized Vaishnavism across India.",tag:"Gajapati Dynasty",color:"#c9690a"},
+  {q:"Which Panchasakha saint wrote the Odia Bhagavata (considered Odisha's most important literary work)?",opts:["Balaram Das","Achyutananda Das","Ananta Das","Jagannath Das"],ans:3,exp:"Jagannath Das wrote the Odia Bhagavata (Shreemad Bhagavatam in Odia) — considered the most important work in Odia literature, analogous to what Tulsidas's Ramcharitmanas is to Hindi speakers.",tag:"Gajapati Dynasty",color:"#c9690a"},
+  {q:"Who killed the last Gajapati king Mukunda Deva and when?",opts:["Raghuji Bhonsle in 1751","Kalapahad (Afghan general) in 1568","Raja Man Singh (Mughal) in 1592","Sulaiman Khan Karrani in 1560"],ans:1,exp:"The last Gajapati king Mukunda Deva was killed in 1568 by Kalapahad — the Afghan general of Sulaiman Khan Karrani. This ended approximately 2000 years of Hindu independent rule over Odisha.",tag:"Gajapati Dynasty",color:"#c9690a"},
+
+  // AFGHAN (4)
+  {q:"Who was the feared Afghan general who attacked temples in Odisha including Jagannath Temple at Puri?",opts:["Sulaiman Khan","Nisar Khan","Kalapahad","Humayun Khan"],ans:2,exp:"Kalapahad (meaning 'Black Mountain') was the feared Afghan general who is blamed in Odishan tradition for desecrating the Jagannath Temple at Puri, damaging Konark, and attacking other temples. He is still remembered as a villain in Odishan folk tales.",tag:"Afghan / Karrani",color:"#3a5a3a"},
+  {q:"How long did Afghan (Karrani) rule over Odisha last?",opts:["12 years","24 years","42 years","67 years"],ans:1,exp:"Afghan Karrani rule lasted approximately 24 years (1568–1592) — the shortest major rule period in Odishan history. They were soon displaced by the Mughals under Raja Man Singh in 1592.",tag:"Afghan / Karrani",color:"#3a5a3a"},
+  {q:"The Battle of Rajmahal (1576) resulted in:",opts:["Marathas conquering Bengal","Mughals defeating the Afghans — shattering Afghan power in eastern India","British defeating the Marathas","Eastern Ganga defeating the Afghans"],ans:1,exp:"At the Battle of Rajmahal in 1576, Akbar's forces defeated the Afghan Karranis — shattering Afghan power in eastern India. This paved the way for Mughals to take Odisha in 1592.",tag:"Afghan / Karrani",color:"#3a5a3a"},
+  {q:"Who was the last independent Hindu king of Odisha before Afghan conquest?",opts:["Prataparudra Deva (Gajapati)","Bhanudeva IV (Eastern Ganga)","Mukunda Deva","Kapilendra Deva"],ans:2,exp:"Mukunda Deva (sometimes called the last Gajapati) was the last independent Hindu ruler of Odisha. He was killed by Afghan general Kalapahad in 1568 — ending ~2000 years of Hindu independent rule.",tag:"Afghan / Karrani",color:"#3a5a3a"},
+
+  // MUGHAL (6)
+  {q:"Which Mughal general — a Rajput Hindu — conquered Odisha for the Mughals in 1592?",opts:["Birbal","Todar Mal","Raja Bhagwan Das","Raja Man Singh"],ans:3,exp:"Raja Man Singh — a Rajput Hindu general serving Emperor Akbar as Governor of Bengal — conquered Odisha from the remaining Afghan holdouts in 1592 and became its first Mughal governor.",tag:"Mughal Rule",color:"#2a5a6a"},
+  {q:"Under which Mughal emperor was the Jagannath idol secretly removed and hidden for safety?",opts:["Akbar","Jahangir","Shah Jahan","Aurangzeb"],ans:3,exp:"Under Emperor Aurangzeb (~1692 CE), who was hostile to non-Muslim religions, the Jagannath idol was secretly removed by temple priests and hidden near Chilika Lake for approximately a year.",tag:"Mughal Rule",color:"#2a5a6a"},
+  {q:"Where was the Jagannath idol hidden to protect it from Aurangzeb's orders?",opts:["In Cuttack fort","Near Chilika Lake","In the Udayagiri caves","In Sonepur"],ans:1,exp:"Temple priests secretly removed the Jagannath idol and hid it near the Chilika Lake region for safety. It was brought back after the immediate threat from Aurangzeb passed.",tag:"Mughal Rule",color:"#2a5a6a"},
+  {q:"When did the British East India Company establish its FIRST factory in the Bengal-Odisha region?",opts:["1608 CE","1620 CE","1633 CE","1650 CE"],ans:2,exp:"The British East India Company established its first factory in the Bengal-Odisha region at Hariharpur (near Cuttack) in 1633 CE. This was the seed of future British expansion in eastern India.",tag:"Mughal Rule",color:"#2a5a6a"},
+  {q:"At which location did British East India Company establish their first factory in Odisha?",opts:["Cuttack town","Puri","Hariharpur","Bhubaneswar"],ans:2,exp:"The British East India Company established their first factory in the Bengal-Odisha region at Hariharpur (near Cuttack) in 1633 CE. The Dutch EIC also had a presence at Pipili.",tag:"Mughal Rule",color:"#2a5a6a"},
+  {q:"Which Mughal administrative unit was Odisha organized as?",opts:["Sarkar","Pargana","Subah (Province)","Mansab"],ans:2,exp:"Odisha became a Subah (province) of the Mughal Empire under Akbar. It was then divided into Sarkars (districts) and Parganas (sub-districts).",tag:"Mughal Rule",color:"#2a5a6a"},
+
+  // MARATHA (5)
+  {q:"Which Maratha clan ruled Odisha?",opts:["Holkars of Indore","Scindias of Gwalior","Bhonsles of Nagpur","Gaekwads of Baroda"],ans:2,exp:"The Bhonsle clan of Nagpur — a branch of the Maratha Confederacy — ruled Odisha after conquering it in 1751 from the weak Mughal governor.",tag:"Maratha Rule",color:"#8a4a0a"},
+  {q:"What were the Maratha cavalry raiders called in Odisha (and Bengal), who became synonymous with terror and looting?",opts:["Pindaris","Bargis","Silhadars","Rohillas"],ans:1,exp:"The Maratha cavalry raiders were called 'Bargis' (from Bargir = daily-paid mercenary horsemen). The word became synonymous with terror and loot in Odishan and Bengali folk memory. A famous lullaby about the Bargis is still sung in Odisha.",tag:"Maratha Rule",color:"#8a4a0a"},
+  {q:"On which exact date did Cuttack fall to the British, ending Maratha rule in Odisha?",opts:["August 15, 1800","March 25, 1803","September 14, 1803","January 1, 1804"],ans:2,exp:"Cuttack fell to the British forces on September 14, 1803, ending Maratha rule in Odisha. This was part of the Second Anglo-Maratha War.",tag:"Maratha Rule",color:"#8a4a0a"},
+  {q:"Which practice made Maratha rule particularly hated — where middlemen paid upfront and extracted unlimited taxes?",opts:["Mansabdari system","Jagir system","Tax farming (selling tax collection rights)","Permanent Settlement"],ans:2,exp:"The Marathas used a 'tax farming' system — selling tax collection rights to middlemen (amaldars/zamindars) for a lump sum. These middlemen then extracted as much as possible from people with NO upper limit, causing immense suffering.",tag:"Maratha Rule",color:"#8a4a0a"},
+  {q:"Even the pilgrims going to the Jagannath Temple at Puri during Maratha rule were:",opts:["Given free food (prasad)","Protected by Maratha soldiers","Charged entry fees (taxed)","Provided free accommodation"],ans:2,exp:"Even pilgrims going to the sacred Jagannath Temple at Puri were charged entry fees (taxed) by the Marathas — something considered deeply sacrilegious and which deepened popular hatred for Maratha rule.",tag:"Maratha Rule",color:"#8a4a0a"},
+
+  // BRITISH (9)
+  {q:"After British conquest in 1803, Odisha was placed under which administrative unit?",opts:["Madras Presidency only","Central Provinces only","Bengal Presidency (coastal Odisha), Central Provinces (Sambalpur), Madras Presidency (Ganjam)","Bombay Presidency"],ans:2,exp:"The British cruelly split Odishan-speaking territories across THREE different provinces: Bengal Presidency (coastal Odisha), Central Provinces (Sambalpur), and Madras Presidency (Ganjam, Vizag) — leaving Odia people with no official status for their language in any.",tag:"British Rule",color:"#2a3a6a"},
+  {q:"Who led the Paika Rebellion of 1817?",opts:["Veer Surendra Sai","Jayee Rajguru","Bakshi Jagabandhu Bidyadhar","Gopabandhu Das"],ans:2,exp:"Bakshi Jagabandhu Bidyadhar — the military chief (Bakshi) of the former Raja of Khurda — led the Paika Rebellion in March 1817. He is now recognized as a national hero.",tag:"British Rule",color:"#2a3a6a"},
+  {q:"The Paika Rebellion is now officially recognized by the Government of India as:",opts:["A minor local uprising","The Second Mutiny","India's First War of Independence","The Odishan Independence Movement"],ans:2,exp:"The Paika Rebellion of 1817 is officially recognized by the Government of India as India's First War of Independence — 40 years before the 1857 Sepoy Mutiny! The 200th anniversary was celebrated nationally in 2017.",tag:"British Rule",color:"#2a3a6a"},
+  {q:"The Great Odishan Famine (Na Anka Durviksha) occurred in which year?",opts:["1845","1856","1866","1876"],ans:2,exp:"The Great Odishan Famine (Na Anka Durviksha = 'the famine of the ninth year') occurred in 1866 following the monsoon failure of 1865. Approximately 1/3 of Odisha's population (around 10 lakh people) died.",tag:"British Rule",color:"#2a3a6a"},
+  {q:"When did Odisha become a separate province?",opts:["January 1, 1930","April 1, 1936","August 15, 1947","November 1, 1956"],ans:1,exp:"Odisha became a separate province on April 1, 1936, based on the Odia language. This made it India's FIRST LINGUISTIC STATE — formed before Independence! April 1 is now celebrated as Utkal Divas (Odisha Day) every year.",tag:"British Rule",color:"#2a3a6a"},
+  {q:"Who is called 'Utkalmani' — the Gem of Utkal (Odisha)?",opts:["Madhusudan Das","Fakir Mohan Senapati","Gopabandhu Das","Harekrushna Mahtab"],ans:2,exp:"Gopabandhu Das (1877–1928) is called 'Utkalmani' (Gem of Utkal/Odisha). He was a social reformer, freedom fighter, journalist, founded the newspaper 'The Samaj' (still the most read Odia newspaper!) and joined Gandhi's Non-Cooperation Movement.",tag:"British Rule",color:"#2a3a6a"},
+  {q:"Who wrote the first Odia novel 'Chha Maana Atha Guntha' (1902)?",opts:["Gopabandhu Das","Madhusudan Das","Fakir Mohan Senapati","Jagannath Das"],ans:2,exp:"Fakir Mohan Senapati (1843–1918) — called the 'Father (Vyasa) of Odia Literature' — wrote the first Odia novel 'Chha Maana Atha Guntha' (Six Acres and a Third) in 1902. It was about land rights and exploitation of Odishan peasants. Recently adapted into a Netflix web series!",tag:"British Rule",color:"#2a3a6a"},
+  {q:"Who was Odisha's first graduate and first lawyer (called to bar in England) who fought for Odishan rights?",opts:["Gopabandhu Das","Bakshi Jagabandhu","Madhusudan Das","Harekrushna Mahtab"],ans:2,exp:"Madhusudan Das ('Madhubabu') was Odisha's first graduate and first lawyer called to the bar in England. He founded the Utkal Union Conference (1903) and fought relentlessly for Odishan rights and the formation of a separate Odishan province.",tag:"British Rule",color:"#2a3a6a"},
+  {q:"The Paika Rebellion broke out in which month and year?",opts:["June 1810","March 1817","May 1820","September 1825"],ans:1,exp:"The Paika Rebellion broke out in March 1817 in the Khurda area (Puri district). Paikas armed with traditional weapons attacked British police posts, killed British officers, and the rebellion quickly spread across Odisha.",tag:"British Rule",color:"#2a3a6a"},
+
+  // INDEPENDENT INDIA (5)
+  {q:"Who was the FIRST Chief Minister of Odisha after Independence?",opts:["Biswanath Das","Nabakrushna Choudhury","Harekrushna Mahtab","Biju Patnaik"],ans:2,exp:"Harekrushna Mahtab became the first Chief Minister of Odisha after Independence in 1947. He was also a key figure in the Odishan freedom movement.",tag:"Independent India",color:"#1a6a35"},
+  {q:"When did the Mayurbhanj princely state (largest Odishan princely state) merge with India?",opts:["August 1947","January 1948","January 1949","April 1950"],ans:2,exp:"Mayurbhanj — the largest Odishan princely state with a 1500-year-old Bhanj dynasty history — merged with India in January 1949. It was among the last Odishan princely states to join.",tag:"Independent India",color:"#1a6a35"},
+  {q:"The Rourkela Steel Plant was built with technical collaboration from which country?",opts:["Soviet Union","United Kingdom","West Germany","United States"],ans:2,exp:"The Rourkela Steel Plant (1959) was built with West German technical collaboration — one of India's first three modern steel plants (along with Bhilai built with Soviet help and Durgapur with British help).",tag:"Independent India",color:"#1a6a35"},
+  {q:"In 1999, how many people died in Odisha's Super Cyclone, vs how many in the equally powerful 2019 Cyclone Fani?",opts:["5000 vs 800","10,000+ vs 64","25,000 vs 1000","50,000 vs 200"],ans:1,exp:"The 1999 Super Cyclone (260-270 km/h) killed 10,000+ people. But the equally powerful 2019 Cyclone Fani (250 km/h) killed only 64 people! 12 lakh people were evacuated in 48 hours. Odisha's disaster management is now a world model.",tag:"Independent India",color:"#1a6a35"},
+  {q:"Which traditional Odishan art form — intricate silver wire craft — makes Cuttack famous?",opts:["Pattachitra","Sambalpuri weaving","Tarakasi (silver filigree)","Sand art"],ans:2,exp:"Tarakasi (silver filigree) is the intricate silver wire craft that makes Cuttack famous — called the 'Silver City of Odisha.' Beautiful jewelry, idols, and decorative items are made by weaving fine silver wire.",tag:"Independent India",color:"#1a6a35"},
+];
+
+// ══════════════════════════════════════════════
+//  MNEMONIC CHIP COLORS
+// ══════════════════════════════════════════════
+const MCHIP_DATA = [
+  {word:"Nana",dynasty:"Nanda",color:"#8b4513"},{word:"Mama",dynasty:"Maurya",color:"#8b1a1a"},
+  {word:"Mahaan",dynasty:"Mahameghavahana",color:"#4a6741"},{word:"the",dynasty:"(linking word)",color:"#888"},
+  {word:"Darr",dynasty:"Fragmented",color:"#4a4a6a"},{word:"ke",dynasty:"(linking word)",color:"#888"},
+  {word:"Shahi",dynasty:"Shailodbhava",color:"#5a7a8a"},{word:"Bhoot",dynasty:"Bhaumakara",color:"#7a3a8a"},
+  {word:"Sote",dynasty:"Somavamshi",color:"#c97a10"},{word:"Gaye",dynasty:"Eastern Ganga",color:"#8b1a00"},
+  {word:"Sunke",dynasty:"Gajapati",color:"#c9690a"},{word:"Meri",dynasty:"Afghan+Mughal",color:"#2a5a6a"},
+  {word:"Maa",dynasty:"Maratha",color:"#8a4a0a"},{word:"Bolee",dynasty:"British",color:"#2a3a6a"},
+  {word:"India!",dynasty:"Independence",color:"#1a6a35"}
+];
+
+// ══════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════
+let selectedDynasty = null;
+let currentTab = 0;
+let currentQ = 0;
+let score = 0;
+let answered = new Array(MCQS.length).fill(null);
+let selectedOpt = new Array(MCQS.length).fill(null);
+let filteredIdxs = MCQS.map((_,i)=>i);
+let currentFilter = "All";
+
+// ══════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════
+function init(){
+  buildMnemonicChips();
+  buildDynastyGrid();
+  buildFilters();
+  renderQ();
+}
+
+function toggleMnemonic(){
+  const b=document.getElementById('mbody');
+  const t=document.getElementById('mtoggle');
+  b.classList.toggle('show');
+  t.classList.toggle('open');
+  t.textContent=b.classList.contains('show')?'▲':'▼';
+}
+
+function buildMnemonicChips(){
+  const c=document.getElementById('mchips');
+  MCHIP_DATA.forEach(m=>{
+    const el=document.createElement('div');
+    el.className='mchip';
+    el.style.color=m.color;
+    el.style.borderColor=m.color;
+    el.style.background=m.color+'18';
+    el.title=m.dynasty;
+    el.innerHTML=`${m.word}<br><span style="font-size:9px;opacity:.7;font-style:normal;">${m.dynasty}</span>`;
+    c.appendChild(el);
+  });
+}
+
+function buildDynastyGrid(){
+  const g=document.getElementById('dgrid');
+  DYNASTIES.forEach(d=>{
+    const btn=document.createElement('div');
+    btn.className='dbtn';
+    btn.id='dbtn-'+d.id;
+    btn.style.borderColor=d.color+'66';
+    btn.onclick=()=>selectDynasty(d.id);
+    btn.innerHTML=`
+      <div class="num" style="background:${d.color}22;color:${d.color};border-color:${d.color};">${d.id}</div>
+      <div class="dinfo">
+        <div class="dname" style="color:${d.color};">${d.emoji} ${d.name}</div>
+        <div class="dperiod">${d.period}</div>
+        <div class="dmword" style="color:${d.color};">🧠 "${d.mword}"</div>
+      </div>
+      <div class="dage" style="color:${d.color};background:${d.color}18;">${d.age}</div>`;
+    g.appendChild(btn);
+  });
+}
+
+function selectDynasty(id){
+  // Deselect old
+  if(selectedDynasty){
+    const old=document.getElementById('dbtn-'+selectedDynasty);
+    if(old){old.classList.remove('active');old.style.background='var(--card)';}
+  }
+  const d=DYNASTIES.find(x=>x.id===id);
+  selectedDynasty=id;
+  const btn=document.getElementById('dbtn-'+id);
+  btn.classList.add('active');
+  btn.style.background=d.color+'18';
+
+  // Build panel
+  const panel=document.getElementById('dpanel');
+  document.getElementById('dp-emoji').textContent=d.emoji;
+  document.getElementById('dp-name').textContent=d.name;
+  document.getElementById('dp-period').textContent='📅 '+d.period+' | 🏛️ '+d.capital;
+  document.getElementById('dp-mword').textContent='🧠 "'+d.mword+'"';
+  document.getElementById('dp-hdr').style.background='linear-gradient(135deg,'+d.color+','+d.color+'bb)';
+  panel.style.borderColor=d.color;
+  currentTab=0;
+  buildTabContent(d);
+  panel.classList.add('show');
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  resetTabs();
+}
+
+function buildTabContent(d){
+  // Tab 0 — Key Notes
+  let t0='';
+  d.keynotes.forEach(k=>{
+    t0+=`<div class="knote" style="border-left-color:${k.color};">
+      <div class="kl" style="color:${k.color};">${k.label}</div>
+      ${k.text}
+    </div>`;
+  });
+  document.getElementById('tc0').innerHTML=t0;
+
+  // Tab 1 — Rulers
+  let t1='<div class="rulers">';
+  d.rulers.forEach(r=>{
+    t1+=`<div class="rcard"><div class="rl">${r.label}</div><div class="rn">${r.name}</div></div>`;
+  });
+  t1+='</div>';
+  // First ruler / Last ruler row
+  t1+=`<div style="font-size:12px;color:var(--txt2);padding:4px 0 8px;border-bottom:1px solid var(--border2);">
+    <strong style="color:var(--acc1);">Capital:</strong> ${d.capital}
+  </div>`;
+  t1+=`<div style="margin-top:10px;font-size:12px;"><strong>First Ruler:</strong> ${d.firstRuler}</div>`;
+  t1+=`<div style="margin-top:5px;font-size:12px;"><strong>Key Ruler:</strong> ${d.keyRuler}</div>`;
+  t1+=`<div style="margin-top:5px;font-size:12px;"><strong>Last Ruler:</strong> ${d.lastRuler}</div>`;
+  document.getElementById('tc1').innerHTML=t1;
+
+  // Tab 2 — Details
+  document.getElementById('tc2').innerHTML=`<div class="dtxt">${d.details}</div>`;
+}
+
+function switchTab(i){
+  currentTab=i;
+  document.querySelectorAll('.dp-tab').forEach((t,idx)=>{
+    t.classList.toggle('active',idx===i);
+  });
+  document.querySelectorAll('.tc').forEach((c,idx)=>{
+    c.classList.toggle('active',idx===i);
+  });
+}
+
+function resetTabs(){
+  document.querySelectorAll('.dp-tab').forEach((t,i)=>{t.classList.toggle('active',i===0);});
+  document.querySelectorAll('.tc').forEach((c,i)=>{c.classList.toggle('active',i===0);});
+}
+
+// ══════════════════════════════════════════════
+//  MCQ
+// ══════════════════════════════════════════════
+function buildFilters(){
+  const fr=document.getElementById('filter-row');
+  const tags=['All',...new Set(MCQS.map(q=>q.tag))];
+  tags.forEach(t=>{
+    const b=document.createElement('button');
+    b.className='fb'+(t==='All'?' active':'');
+    b.textContent=t==='All'?`All (${MCQS.length})`:t;
+    b.onclick=()=>setFilter(t,b);
+    fr.appendChild(b);
+  });
+}
+
+function setFilter(tag,btn){
+  currentFilter=tag;
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  filteredIdxs=tag==='All'?MCQS.map((_,i)=>i):MCQS.map((_,i)=>i).filter(i=>MCQS[i].tag===tag);
+  currentQ=0;
+  score=0;
+  answered=new Array(MCQS.length).fill(null);
+  selectedOpt=new Array(MCQS.length).fill(null);
+  document.getElementById('mcq-main').style.display='block';
+  document.getElementById('result-scr').classList.remove('show');
+  renderQ();
+}
+
+function renderQ(){
+  const total=filteredIdxs.length;
+  document.getElementById('total-badge').textContent=`${total} Questions`;
+  if(currentQ>=total){showResult();return;}
+  const qi=filteredIdxs[currentQ];
+  const q=MCQS[qi];
+  const pct=Math.round((currentQ/total)*100);
+  document.getElementById('prog-txt').textContent=`Question ${currentQ+1} of ${total}`;
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('q-tag').textContent=q.tag;
+  document.getElementById('q-tag').style.background=q.color;
+  document.getElementById('q-tag').style.color='#fff';
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-num').textContent=(currentQ+1)+' / '+total;
+  document.getElementById('btn-prev').disabled=currentQ===0;
+
+  const opts=document.getElementById('opts');
+  opts.innerHTML='';
+  const letters=['A','B','C','D'];
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML=`<span class="ol">${letters[i]}</span><span>${o}</span>`;
+    if(answered[qi]!==null){
+      b.classList.add('disabled');
+      if(i===q.ans) b.classList.add('correct');
+      else if(i===answered[qi]) b.classList.add('wrong');
+    } else {
+      b.onclick=()=>answerQ(qi,i);
+    }
+    opts.appendChild(b);
+  });
+
+  const exp=document.getElementById('exp-box');
+  if(answered[qi]!==null){
+    exp.classList.add('show');
+    const correct=answered[qi]===q.ans;
+    exp.className='exp-box show '+(correct?'exp-correct':'exp-wrong');
+    exp.innerHTML=(correct?'✅ ':'❌ ')+q.exp;
+    document.getElementById('btn-next').textContent=currentQ===total-1?'See Result ▶':'Next ▶';
+  } else {
+    exp.classList.remove('show');
+    exp.className='exp-box';
+    document.getElementById('btn-next').textContent=currentQ===total-1?'See Result ▶':'Next ▶';
+  }
+  updateScore();
+}
+
+function answerQ(qi,optIdx){
+  if(answered[qi]!==null) return;
+  answered[qi]=optIdx;
+  selectedOpt[qi]=optIdx;
+  const q=MCQS[qi];
+  if(optIdx===q.ans) score++;
+  renderQ();
+}
+
+function navigate(dir){
+  if(dir===1 && currentQ===filteredIdxs.length-1){showResult();return;}
+  currentQ=Math.max(0,Math.min(filteredIdxs.length-1,currentQ+dir));
+  renderQ();
+}
+
+function updateScore(){
+  const total=filteredIdxs.length;
+  const done=filteredIdxs.filter(i=>answered[i]!==null).length;
+  document.getElementById('score-badge').textContent=`Score: ${score} / ${done}`;
+}
+
+function showResult(){
+  const total=filteredIdxs.length;
+  const done=filteredIdxs.filter(i=>answered[i]!==null).length;
+  const pct=done>0?Math.round((score/done)*100):0;
+  document.getElementById('mcq-main').style.display='none';
+  const rs=document.getElementById('result-scr');
+  rs.classList.add('show');
+  let emoji='🎉',msg='';
+  if(pct>=90){emoji='🏆';msg='Excellent! Odisha ka Itihaas Tumhare Khoon mein Hai!';}
+  else if(pct>=75){emoji='🌟';msg='Great work! Thoda aur revise karo!';}
+  else if(pct>=60){emoji='👍';msg='Good! Keep studying the notes above!';}
+  else if(pct>=40){emoji='📚';msg='Keep going! Re-read the keynotes and try again!';}
+  else{emoji='🔄';msg='Fret not — read the notes carefully and retry!';}
+  document.getElementById('r-emoji').textContent=emoji;
+  document.getElementById('r-score').textContent=`${score} / ${done}`;
+  document.getElementById('r-msg').innerHTML=msg+'<br><small style="color:var(--txt3);">'+pct+'% correct</small>';
+}
+
+function restartQuiz(){
+  score=0;
+  answered=new Array(MCQS.length).fill(null);
+  selectedOpt=new Array(MCQS.length).fill(null);
+  currentQ=0;
+  document.getElementById('mcq-main').style.display='block';
+  document.getElementById('result-scr').classList.remove('show');
+  renderQ();
+}
+
+// Scroll top button
+window.addEventListener('scroll',()=>{
+  const btn=document.getElementById('scroll-top');
+  btn.classList.toggle('show',window.scrollY>300);
+});
+
+init();
+</script>
+</body>
+</html>
